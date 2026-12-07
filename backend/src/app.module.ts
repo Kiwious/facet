@@ -6,6 +6,7 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AppResolver } from './app.resolver.js';
+import { UserModule } from './modules/user/user.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { AppResolver } from './app.resolver.js';
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
     }),
     PrismaModule,
+    UserModule,
   ],
   providers: [AppResolver],
 })

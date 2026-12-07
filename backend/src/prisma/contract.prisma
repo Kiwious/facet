@@ -1,1 +1,8 @@
 // use prisma-8
+model User {
+  id        Uuid               @id @default(sql`gen_random_uuid()`)
+  email     String             @unique
+  username  String             @unique
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+}
