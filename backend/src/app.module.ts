@@ -1,12 +1,14 @@
 import { join } from 'node:path';
 import { Module } from '@nestjs/common';
+import type { Request, Response } from 'express';
 import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
-import { PrismaModule } from './prisma/prisma.module.js';
 import { AppResolver } from './app.resolver.js';
-import { UserModule } from './modules/user/user.module.js';
+import { RedisModule } from './core/redis/redis.module.js';
+import { PrismaModule } from './core/prisma/prisma.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 @Module({
   imports: [
@@ -20,9 +22,14 @@ import { UserModule } from './modules/user/user.module.js';
       sortSchema: true,
       graphiql: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
+      context: ({ req, res }: { req: Request; res: Response }) => ({
+        req,
+        res,
+      }),
     }),
     PrismaModule,
-    UserModule,
+    RedisModule,
+    AuthModule,
   ],
   providers: [AppResolver],
 })

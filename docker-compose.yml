@@ -13,9 +13,20 @@ services:
       - postgres_data:/var/lib/postgresql
     networks:
       - facet-backend
+  redis:
+    container_name: facet-redis
+    image: redis:8
+    restart: always
+    ports:
+      - 6380:6379
+    volumes:
+      - redis_data:/data
+    networks:
+      - facet-backend
 
 volumes:
   postgres_data:
+  redis_data:
 
 networks:
   facet-backend:
