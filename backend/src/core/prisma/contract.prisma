@@ -13,7 +13,7 @@ model Post {
   title     String
   content   String
   userId    Uuid
-  user    User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }
@@ -29,8 +29,8 @@ model PostLike {
 model Comment {
   id        Uuid               @id @default(sql`gen_random_uuid()`)
   content   String
-  userId  Uuid
-  user    User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Uuid
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   postId    Uuid
   post      Post               @relation(fields: [postId], references: [id], onDelete: Cascade)
   createdAt DateTime           @default(now()) @onCreate(now())

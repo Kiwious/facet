@@ -9,6 +9,7 @@ import { AppResolver } from './app.resolver.js';
 import { RedisModule } from './core/redis/redis.module.js';
 import { PrismaModule } from './core/prisma/prisma.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { PostModule } from './modules/post/post.module.js';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
     PrismaModule,
     RedisModule,
     AuthModule,
+    PostModule,
   ],
   providers: [AppResolver],
 })
