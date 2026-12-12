@@ -14,6 +14,7 @@ model Post {
   content   String
   userId    Uuid
   user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comments  Comment[]
   createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }

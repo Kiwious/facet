@@ -2,6 +2,19 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type CommentModel {
+  content: String!
+  createdAt: DateTime!
+  id: String!
+  updatedAt: DateTime!
+  user: UserModel!
+}
+
+input CreateCommentInput {
+  content: String!
+  postId: String!
+}
+
 input CreatePostInput {
   content: String!
   title: String!
@@ -13,6 +26,7 @@ A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date
 scalar DateTime
 
 type Mutation {
+  createComment(data: CreateCommentInput!): Boolean!
   createPost(data: CreatePostInput!): Boolean!
   signIn(data: SignInInput!): Boolean!
   signOut: Boolean!
@@ -20,6 +34,7 @@ type Mutation {
 }
 
 type PostModel {
+  comments: [CommentModel!]!
   content: String!
   createdAt: DateTime!
   id: String!
@@ -29,6 +44,7 @@ type PostModel {
 }
 
 type Query {
+  getAllCommentsByPost(postId: String!): [CommentModel!]!
   getAllPosts: [PostModel!]!
   getPostById(id: String!): PostModel!
   getPostsByUser(userId: String!): [PostModel!]!

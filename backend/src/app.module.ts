@@ -10,6 +10,7 @@ import { RedisModule } from './core/redis/redis.module.js';
 import { PrismaModule } from './core/prisma/prisma.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { PostModule } from './modules/post/post.module.js';
+import { CommentModule } from './modules/comment/comment.module.js';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { PostModule } from './modules/post/post.module.js';
     RedisModule,
     AuthModule,
     PostModule,
+    CommentModule,
   ],
   providers: [AppResolver],
 })

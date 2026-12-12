@@ -24,6 +24,7 @@ export class PostService {
       id,
     })
       .include('user')
+      .include('comments', (comment) => comment.include('user'))
       .first();
 
     if (!post) {
@@ -38,6 +39,7 @@ export class PostService {
       userId,
     })
       .include('user')
+      .include('comments', (comment) => comment.include('user'))
       .all();
 
     if (!posts) {
@@ -48,8 +50,9 @@ export class PostService {
   }
 
   async getAllPosts() {
-    const posts =
-      await this.prismaService.orm.public.Post.include('user').all();
+    const posts = await this.prismaService.orm.public.Post.include('user')
+      .include('comments', (comment) => comment.include('user'))
+      .all();
     return posts;
   }
 }

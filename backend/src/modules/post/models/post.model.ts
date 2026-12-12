@@ -1,5 +1,6 @@
 import { Field, ObjectType } from '@nestjs/graphql';
 import { UserModel } from '../../auth/models/user.model.js';
+import { CommentModel } from '../../comment/models/comment.model.js';
 
 @ObjectType()
 export class PostModel {
@@ -14,6 +15,9 @@ export class PostModel {
 
   @Field(() => UserModel)
   user: UserModel;
+
+  @Field(() => [CommentModel])
+  comments: CommentModel[];
 
   @Field(() => Date)
   createdAt: Date;
