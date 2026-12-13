@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'ecb9901d0fcf945eacfe46f9ce4ccd9181a38fd87b6ff2bd4d2fdd7cd08cfa0b'>;
+  StorageHashBase<'55f84f8bc4ed8574a580ea1c2fc6bcecce3f91a14be102a9b20a37d3419ebabe'>;
 export type ExecutionHash =
   ExecutionHashBase<'164bf1e08e503f566135c5ece767eeb01670ca0a39ce04b03393c80cf0c4461c'>;
 export type ProfileHash =
@@ -308,12 +308,15 @@ export namespace Models {
     content: FieldOutputTypes['public']['Comment']['content'];
     createdAt: FieldOutputTypes['public']['Comment']['createdAt'];
     id: FieldOutputTypes['public']['Comment']['id'];
+    parentId: FieldOutputTypes['public']['Comment']['parentId'];
     postId: FieldOutputTypes['public']['Comment']['postId'];
     updatedAt: FieldOutputTypes['public']['Comment']['updatedAt'];
     userId: FieldOutputTypes['public']['Comment']['userId'];
-    post: public_Post;
+    parent: public_Comment | null;
+    post: public_Post | null;
+    replies: public_Comment[];
     user: public_User;
-    readonly [RelationKeys]?: 'post' | 'user';
+    readonly [RelationKeys]?: 'parent' | 'post' | 'replies' | 'user';
   };
   export type public_Post = {
     content: FieldOutputTypes['public']['Post']['content'];
@@ -397,10 +400,16 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
+                readonly parentId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly postId: {
                   readonly dataType: 'pg/uuid';
                   readonly codecId: 'pg/uuid@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly updatedAt: {
@@ -421,6 +430,12 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
+                  readonly name: 'Comment_parentId_idx_6a68f597';
+                  readonly prefix: 'Comment_parentId_idx';
+                  readonly columns: readonly ['parentId'];
+                  readonly unique: false;
+                },
+                {
                   readonly name: 'Comment_postId_idx_a7a72715';
                   readonly prefix: 'Comment_postId_idx';
                   readonly columns: readonly ['postId'];
@@ -434,6 +449,18 @@ type ContractBase = Omit<
                 },
               ];
               foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Comment';
+                    readonly columns: readonly ['parentId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Comment';
+                    readonly columns: readonly ['id'];
+                  };
+                },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
@@ -681,8 +708,12 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
+              readonly parentId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
               readonly postId: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly updatedAt: {
@@ -699,13 +730,36 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly parent: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Comment';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['parentId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
               readonly post: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
                 readonly cardinality: 'N:1';
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly on: {
                   readonly localFields: readonly ['postId'];
                   readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly replies: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Comment';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['parentId'];
                 };
               };
               readonly user: {
@@ -725,6 +779,7 @@ type ContractBase = Omit<
                 readonly content: { readonly column: 'content' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
+                readonly parentId: { readonly column: 'parentId' };
                 readonly postId: { readonly column: 'postId' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly userId: { readonly column: 'userId' };

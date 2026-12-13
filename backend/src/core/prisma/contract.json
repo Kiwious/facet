@@ -51,8 +51,15 @@
                   "kind": "scalar"
                 }
               },
+              "parentId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
               "postId": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/uuid@1",
                   "kind": "scalar"
@@ -77,9 +84,25 @@
               }
             },
             "relations": {
+              "parent": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "parentId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Comment",
+                  "namespace": "public"
+                }
+              },
               "post": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
                     "postId"
@@ -90,6 +113,21 @@
                 },
                 "to": {
                   "model": "Post",
+                  "namespace": "public"
+                }
+              },
+              "replies": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "parentId"
+                  ]
+                },
+                "to": {
+                  "model": "Comment",
                   "namespace": "public"
                 }
               },
@@ -120,6 +158,9 @@
                 },
                 "id": {
                   "column": "id"
+                },
+                "parentId": {
+                  "column": "parentId"
                 },
                 "postId": {
                   "column": "postId"
@@ -422,10 +463,15 @@
                   },
                   "nullable": false
                 },
+                "parentId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
+                },
                 "postId": {
                   "codecId": "pg/uuid@1",
                   "dataType": "pg/uuid",
-                  "nullable": false
+                  "nullable": true
                 },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
@@ -442,6 +488,26 @@
                 }
               },
               "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Comment_parentId_idx_6a68f597"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "parentId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Comment"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Comment"
+                  }
+                },
                 {
                   "index": {
                     "name": "Comment_postId_idx_a7a72715"
@@ -484,6 +550,14 @@
                 }
               ],
               "indexes": [
+                {
+                  "columns": [
+                    "parentId"
+                  ],
+                  "name": "Comment_parentId_idx_6a68f597",
+                  "prefix": "Comment_parentId_idx",
+                  "unique": false
+                },
                 {
                   "columns": [
                     "postId"
@@ -748,7 +822,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ecb9901d0fcf945eacfe46f9ce4ccd9181a38fd87b6ff2bd4d2fdd7cd08cfa0b"
+    "storageHash": "55f84f8bc4ed8574a580ea1c2fc6bcecce3f91a14be102a9b20a37d3419ebabe"
   },
   "execution": {
     "executionHash": "164bf1e08e503f566135c5ece767eeb01670ca0a39ce04b03393c80cf0c4461c",

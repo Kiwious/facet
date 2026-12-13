@@ -6,12 +6,15 @@ type CommentModel {
   content: String!
   createdAt: DateTime!
   id: String!
+  parentId: ID
+  replies: [CommentModel!]!
   updatedAt: DateTime!
   user: UserModel!
 }
 
 input CreateCommentInput {
   content: String!
+  parentId: ID
   postId: String!
 }
 
@@ -46,6 +49,7 @@ type PostModel {
 type Query {
   getAllCommentsByPost(postId: String!): [CommentModel!]!
   getAllPosts: [PostModel!]!
+  getComment(id: String!): CommentModel!
   getPostById(id: String!): PostModel!
   getPostsByUser(userId: String!): [PostModel!]!
   health: String!

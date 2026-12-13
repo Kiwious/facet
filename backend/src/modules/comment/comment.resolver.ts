@@ -22,4 +22,10 @@ export class CommentResolver {
   async getAllCommentsByPost(@Args('postId') postId: string) {
     return this.commentService.getAllCommentsByPost(postId);
   }
+
+  @Public()
+  @Query(() => CommentModel, { name: 'getComment' })
+  async getComment(@Args('id') id: string) {
+    return this.commentService.getComment(id);
+  }
 }

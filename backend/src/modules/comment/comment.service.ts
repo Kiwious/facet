@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service.js';
 import { CreateCommentInput } from './inputs/create-comment.input.js';
 import { UserModel } from '../auth/models/user.model.js';
@@ -8,11 +8,12 @@ export class CommentService {
   constructor(private readonly prismaService: PrismaService) {}
 
   async createComment(user: UserModel, input: CreateCommentInput) {
-    const { content, postId } = input;
+    const { content, postId, parentId } = input;
 
     await this.prismaService.orm.public.Comment.create({
       content,
-      postId,
+      postId: parentId !== null ? null : postId,
+      parentId,
       userId: user.id,
     });
 
@@ -27,5 +28,20 @@ export class CommentService {
       .all();
 
     return comments;
+  }
+
+  async getComment(id: string) {
+    const comment = await this.prismaService.orm.public.Comment.whereUnique({
+      id,
+    })
+      .include('replies', (reply) => reply.include('user'))
+      .include('user')
+      .first();
+
+    if (!comment) {
+      throw new NotFoundException('Comment not found');
+    }
+
+    return comment;
   }
 }
