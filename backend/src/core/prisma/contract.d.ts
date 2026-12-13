@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'55f84f8bc4ed8574a580ea1c2fc6bcecce3f91a14be102a9b20a37d3419ebabe'>;
+  StorageHashBase<'d0c629d80ca072aa0b8033d60c848e60fefe359649e3f43936e36b50eccd5f5a'>;
 export type ExecutionHash =
-  ExecutionHashBase<'164bf1e08e503f566135c5ece767eeb01670ca0a39ce04b03393c80cf0c4461c'>;
+  ExecutionHashBase<'bbcf842a69fa27e72bddccecbdb92ecf0af188a8e7939bda80d454cebf50405c'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -326,11 +326,14 @@ export namespace Models {
     updatedAt: FieldOutputTypes['public']['Post']['updatedAt'];
     userId: FieldOutputTypes['public']['Post']['userId'];
     comments: public_Comment[];
+    likes: public_PostLike[];
     user: public_User;
-    readonly [RelationKeys]?: 'comments' | 'user';
+    readonly [RelationKeys]?: 'comments' | 'likes' | 'user';
   };
   export type public_PostLike = {
+    createdAt: FieldOutputTypes['public']['PostLike']['createdAt'];
     postId: FieldOutputTypes['public']['PostLike']['postId'];
+    updatedAt: FieldOutputTypes['public']['PostLike']['updatedAt'];
     userId: FieldOutputTypes['public']['PostLike']['userId'];
     post: public_Post;
     user: public_User;
@@ -560,10 +563,25 @@ type ContractBase = Omit<
             };
             readonly PostLike: {
               columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
                 readonly postId: {
                   readonly dataType: 'pg/uuid';
                   readonly codecId: 'pg/uuid@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
                 readonly userId: {
@@ -833,6 +851,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['postId'];
                 };
               };
+              readonly likes: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PostLike';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['postId'];
+                };
+              };
               readonly user: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
@@ -858,9 +887,25 @@ type ContractBase = Omit<
           };
           readonly PostLike: {
             readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
               readonly postId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
               };
               readonly userId: {
                 readonly nullable: false;
@@ -891,7 +936,9 @@ type ContractBase = Omit<
               readonly table: 'PostLike';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
                 readonly postId: { readonly column: 'postId' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly userId: { readonly column: 'userId' };
               };
             };
@@ -1030,6 +1077,35 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'Post';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'PostLike';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'PostLike';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };

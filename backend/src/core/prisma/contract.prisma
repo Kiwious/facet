@@ -15,16 +15,21 @@ model Post {
   userId    Uuid
   user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   comments  Comment[]
+
+  likes     PostLike[]
+
   createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }
 
 model PostLike {
   @@id([postId, userId])
-  postId Uuid
-  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
-  userId Uuid
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postId    Uuid
+  post      Post               @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    Uuid
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
 }
 
 model Comment {

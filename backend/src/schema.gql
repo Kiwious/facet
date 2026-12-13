@@ -31,9 +31,17 @@ scalar DateTime
 type Mutation {
   createComment(data: CreateCommentInput!): Boolean!
   createPost(data: CreatePostInput!): Boolean!
+  createPostLike(postId: String!): Boolean!
+  removePostLike(postId: String!): Boolean!
   signIn(data: SignInInput!): Boolean!
   signOut: Boolean!
   signUp(data: SignUpInput!): Boolean!
+}
+
+type PostLikeModel {
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  user: UserModel!
 }
 
 type PostModel {
@@ -41,6 +49,7 @@ type PostModel {
   content: String!
   createdAt: DateTime!
   id: String!
+  likes: [PostLikeModel!]!
   title: String!
   updatedAt: DateTime!
   user: UserModel!

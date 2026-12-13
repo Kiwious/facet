@@ -1,6 +1,7 @@
 import { Field, ObjectType } from '@nestjs/graphql';
 import { UserModel } from '../../auth/models/user.model.js';
 import { CommentModel } from '../../comment/models/comment.model.js';
+import { PostLikeModel } from '../../like/models/post-like.model.js';
 
 @ObjectType()
 export class PostModel {
@@ -15,6 +16,9 @@ export class PostModel {
 
   @Field(() => UserModel)
   user: UserModel;
+
+  @Field(() => [PostLikeModel])
+  likes: PostLikeModel[];
 
   @Field(() => [CommentModel])
   comments: CommentModel[];
