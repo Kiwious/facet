@@ -7,7 +7,7 @@ type CommentModel {
   createdAt: DateTime!
   id: String!
   parentId: ID
-  replies: [CommentModel!]!
+  replies: [CommentModel!]
   updatedAt: DateTime!
   user: UserModel!
 }
