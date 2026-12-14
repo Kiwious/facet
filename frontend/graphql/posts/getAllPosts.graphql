@@ -1,0 +1,7 @@
+query GetAllPosts {
+  getAllPosts {
+    id
+    title
+    content
+  }
+}
