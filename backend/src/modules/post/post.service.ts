@@ -44,10 +44,6 @@ export class PostService {
       .include('likes', (like) => like.include('user'))
       .all();
 
-    if (!posts) {
-      throw new NotFoundException('Post not found');
-    }
-
     return posts;
   }
 

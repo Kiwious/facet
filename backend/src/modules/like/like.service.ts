@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service.js';
-import { UserModel } from '../auth/models/user.model.js';
 
 @Injectable()
 export class LikeService {

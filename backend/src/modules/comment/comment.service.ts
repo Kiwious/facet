@@ -12,7 +12,7 @@ export class CommentService {
 
     await this.prismaService.orm.public.Comment.create({
       content,
-      postId: parentId !== null ? null : postId,
+      postId: parentId ? null : postId,
       parentId,
       userId: user.id,
     });
@@ -25,6 +25,7 @@ export class CommentService {
       postId,
     })
       .include('user')
+      .include('replies', (r) => r.include('user'))
       .all();
 
     return comments;

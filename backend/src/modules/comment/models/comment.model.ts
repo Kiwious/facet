@@ -14,11 +14,9 @@ export class CommentModel {
   user: UserModel;
 
   @Field(() => ID, { nullable: true })
-  @IsOptional()
-  @IsUUID()
   parentId?: string;
 
-  @Field(() => [CommentModel])
+  @Field(() => [CommentModel], { nullable: true })
   replies: CommentModel[];
 
   @Field(() => Date)
