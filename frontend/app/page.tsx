@@ -14,14 +14,10 @@ export default function Home() {
     return <div>{error.message}</div>;
   }
 
-  return (
-    <main>
-      {posts?.map((post) => (
-        <div key={post.id}>
-          <h2 className="font-bold">{post.title}</h2>
-          <p>{post.content}</p>
-        </div>
-      ))}
-    </main>
-  );
+  return posts?.map((post) => (
+    <div key={post.id}>
+      <h2 className="">{post.title}</h2>
+      {/* <p>{post.content}</p> */}
+    </div>
+  ));
 }

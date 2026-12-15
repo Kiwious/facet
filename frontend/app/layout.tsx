@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/context/providers";
+import Header from "@/widgets/header";
+import Menu from "@/widgets/menu";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const onest = Onest({ subsets: ["latin", "cyrillic"] });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -20,12 +14,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
+    <html lang="en" className={`${onest.className} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-[#28292B]">
+        <Providers>
+          <Header />
+          <div className="flex w-full flex-1 bg-[#19181A] rounded-t-3xl p-8">
+            <Menu />
+            <main className="mx-auto min-w-0 max-w-2xl flex-1">{children}</main>
+          </div>
+        </Providers>
       </body>
     </html>
   );
