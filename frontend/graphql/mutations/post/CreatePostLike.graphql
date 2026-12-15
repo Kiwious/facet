@@ -1,0 +1,3 @@
+mutation CreatePostLike($postId: String!) {
+  createPostLike(postId: $postId)
+}

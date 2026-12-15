@@ -1,0 +1,15 @@
+query GetPostById($id: String!) {
+  getPostById(id: $id) {
+    user {
+      id
+      username
+    }
+    content
+    title
+    likes {
+      user {
+        id
+      }
+    }
+  }
+}

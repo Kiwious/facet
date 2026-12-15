@@ -1,5 +1,5 @@
 import { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
-import { useQuery, UseQueryOptions } from '@tanstack/react-query';
+import { useMutation, useQuery, UseMutationOptions, UseQueryOptions } from '@tanstack/react-query';
 
 function fetcher<TData, TVariables>(query: TypedDocumentString<unknown, unknown>, variables?: TVariables) {
   return async (): Promise<TData> => {
@@ -24,10 +24,31 @@ function fetcher<TData, TVariables>(query: TypedDocumentString<unknown, unknown>
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type CreatePostLikeMutationVariables = Exact<{
+  postId: string;
+}>;
+
+
+export type CreatePostLikeMutation = { createPostLike: boolean };
+
+export type RemovePostLikeMutationVariables = Exact<{
+  postId: string;
+}>;
+
+
+export type RemovePostLikeMutation = { removePostLike: boolean };
+
 export type GetAllPostsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
 export type GetAllPostsQuery = { getAllPosts: Array<{ id: string, title: string, content: string }> };
+
+export type GetPostByIdQueryVariables = Exact<{
+  id: string;
+}>;
+
+
+export type GetPostByIdQuery = { getPostById: { content: string, title: string, user: { id: string, username: string }, likes: Array<{ user: { id: string } }> } };
 
 
 export class TypedDocumentString<TResult, TVariables>
@@ -48,6 +69,44 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
+
+export const CreatePostLikeDocument = new TypedDocumentString(`
+    mutation CreatePostLike($postId: String!) {
+  createPostLike(postId: $postId)
+}
+    `);
+
+export const useCreatePostLikeMutation = <
+      TError = Error,
+      TContext = unknown
+    >(options?: UseMutationOptions<CreatePostLikeMutation, TError, CreatePostLikeMutationVariables, TContext>) => {
+    
+    return useMutation<CreatePostLikeMutation, TError, CreatePostLikeMutationVariables, TContext>(
+      {
+    mutationKey: ['CreatePostLike'],
+    mutationFn: (variables?: CreatePostLikeMutationVariables) => fetcher<CreatePostLikeMutation, CreatePostLikeMutationVariables>(CreatePostLikeDocument, variables)(),
+    ...options
+  }
+    )};
+
+export const RemovePostLikeDocument = new TypedDocumentString(`
+    mutation RemovePostLike($postId: String!) {
+  removePostLike(postId: $postId)
+}
+    `);
+
+export const useRemovePostLikeMutation = <
+      TError = Error,
+      TContext = unknown
+    >(options?: UseMutationOptions<RemovePostLikeMutation, TError, RemovePostLikeMutationVariables, TContext>) => {
+    
+    return useMutation<RemovePostLikeMutation, TError, RemovePostLikeMutationVariables, TContext>(
+      {
+    mutationKey: ['RemovePostLike'],
+    mutationFn: (variables?: RemovePostLikeMutationVariables) => fetcher<RemovePostLikeMutation, RemovePostLikeMutationVariables>(RemovePostLikeDocument, variables)(),
+    ...options
+  }
+    )};
 
 export const GetAllPostsDocument = new TypedDocumentString(`
     query GetAllPosts {
@@ -71,6 +130,40 @@ export const useGetAllPostsQuery = <
       {
     queryKey: variables === undefined ? ['GetAllPosts'] : ['GetAllPosts', variables],
     queryFn: fetcher<GetAllPostsQuery, GetAllPostsQueryVariables>(GetAllPostsDocument, variables),
+    ...options
+  }
+    )};
+
+export const GetPostByIdDocument = new TypedDocumentString(`
+    query GetPostById($id: String!) {
+  getPostById(id: $id) {
+    user {
+      id
+      username
+    }
+    content
+    title
+    likes {
+      user {
+        id
+      }
+    }
+  }
+}
+    `);
+
+export const useGetPostByIdQuery = <
+      TData = GetPostByIdQuery,
+      TError = Error
+    >(
+      variables: GetPostByIdQueryVariables,
+      options?: Omit<UseQueryOptions<GetPostByIdQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<GetPostByIdQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<GetPostByIdQuery, TError, TData>(
+      {
+    queryKey: ['GetPostById', variables],
+    queryFn: fetcher<GetPostByIdQuery, GetPostByIdQueryVariables>(GetPostByIdDocument, variables),
     ...options
   }
     )};
