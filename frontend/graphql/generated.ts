@@ -48,7 +48,7 @@ export type GetPostByIdQueryVariables = Exact<{
 }>;
 
 
-export type GetPostByIdQuery = { getPostById: { content: string, title: string, user: { id: string, username: string }, likes: Array<{ user: { id: string } }> } };
+export type GetPostByIdQuery = { getPostById: { id: string, content: string, title: string, user: { id: string, username: string }, likes: Array<{ user: { id: string } }> } };
 
 
 export class TypedDocumentString<TResult, TVariables>
@@ -137,6 +137,7 @@ export const useGetAllPostsQuery = <
 export const GetPostByIdDocument = new TypedDocumentString(`
     query GetPostById($id: String!) {
   getPostById(id: $id) {
+    id
     user {
       id
       username

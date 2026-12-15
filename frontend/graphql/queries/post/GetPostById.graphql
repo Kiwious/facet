@@ -1,5 +1,6 @@
 query GetPostById($id: String!) {
   getPostById(id: $id) {
+    id
     user {
       id
       username
