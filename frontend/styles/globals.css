@@ -22,5 +22,6 @@
 }
 
 body {
+  background: #19181a;
   color: var(--foreground);
 }
