@@ -41,7 +41,7 @@ export type RemovePostLikeMutation = { removePostLike: boolean };
 export type GetAllPostsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetAllPostsQuery = { getAllPosts: Array<{ id: string, title: string, content: string, imageUrl: string | null, createdAt: string, publisher: { imageUrl: string | null } | null }> };
+export type GetAllPostsQuery = { getAllPosts: Array<{ id: string, title: string, content: string, imageUrl: string | null, createdAt: string, user: { username: string } | null, publisher: { name: string, imageUrl: string | null } | null }> };
 
 export type GetPostByIdQueryVariables = Exact<{
   id: string;
@@ -115,7 +115,11 @@ export const GetAllPostsDocument = new TypedDocumentString(`
     title
     content
     imageUrl
+    user {
+      username
+    }
     publisher {
+      name
       imageUrl
     }
     createdAt

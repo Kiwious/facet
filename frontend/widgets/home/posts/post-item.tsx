@@ -8,7 +8,7 @@ interface Props {
 
 export default function PostItem({ post }: Props) {
   const isNew =
-    new Date().getTime() - new Date(post.createdAt).getTime() < 30 * 5_000;
+    new Date().getTime() - new Date(post.createdAt).getTime() < 30 * 60_000;
   return (
     <Link href={`/post/${post.id}`} className="flex items-center gap-2.5">
       {post.publisher?.imageUrl ? (

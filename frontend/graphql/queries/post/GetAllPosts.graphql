@@ -4,7 +4,11 @@ query GetAllPosts {
     title
     content
     imageUrl
+    user {
+      username
+    }
     publisher {
+      name
       imageUrl
     }
     createdAt
