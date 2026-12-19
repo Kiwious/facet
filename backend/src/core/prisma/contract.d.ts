@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'55201a0d4872811c4692995bee2a64a63a049ea070153f4f455fc2e302a99419'>;
+  StorageHashBase<'e660db30842a4d933f1bdc9050ce34da796f21979b3fc83ec212396ecae88193'>;
 export type ExecutionHash =
   ExecutionHashBase<'bbcf842a69fa27e72bddccecbdb92ecf0af188a8e7939bda80d454cebf50405c'>;
 export type ProfileHash =
@@ -344,6 +344,7 @@ export namespace Models {
     readonly [RelationKeys]?: 'post' | 'user';
   };
   export type public_Publisher = {
+    bannerUrl: FieldOutputTypes['public']['Publisher']['bannerUrl'];
     id: FieldOutputTypes['public']['Publisher']['id'];
     imageUrl: FieldOutputTypes['public']['Publisher']['imageUrl'];
     link: FieldOutputTypes['public']['Publisher']['link'];
@@ -684,6 +685,12 @@ type ContractBase = Omit<
             };
             readonly Publisher: {
               columns: {
+                readonly bannerUrl: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/uuid';
                   readonly codecId: 'pg/uuid@1';
@@ -1057,6 +1064,10 @@ type ContractBase = Omit<
           };
           readonly Publisher: {
             readonly fields: {
+              readonly bannerUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
@@ -1079,6 +1090,7 @@ type ContractBase = Omit<
               readonly table: 'Publisher';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly bannerUrl: { readonly column: 'bannerUrl' };
                 readonly id: { readonly column: 'id' };
                 readonly imageUrl: { readonly column: 'imageUrl' };
                 readonly link: { readonly column: 'link' };

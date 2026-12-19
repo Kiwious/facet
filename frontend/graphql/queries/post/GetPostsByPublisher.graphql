@@ -1,0 +1,9 @@
+query GetPostsByPublisher($id: String!) {
+  getPostsByPublisher(id: $id) {
+    id
+    title
+    content
+    imageUrl
+    createdAt
+  }
+}

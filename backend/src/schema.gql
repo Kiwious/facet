@@ -58,6 +58,7 @@ type PostModel {
 }
 
 type PublisherModel {
+  bannerUrl: String
   id: ID!
   imageUrl: String
   link: String!
@@ -69,7 +70,9 @@ type Query {
   getAllPosts: [PostModel!]!
   getComment(id: String!): CommentModel!
   getPostById(id: String!): PostModel!
+  getPostsByPublisher(id: String!): [PostModel!]!
   getPostsByUser(userId: String!): [PostModel!]!
+  getPublisherById(id: String!): PublisherModel!
   health: String!
   me: String!
 }

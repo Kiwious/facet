@@ -27,7 +27,7 @@ export default function Menu() {
   ] as const;
 
   return (
-    <menu className="w-[200px] flex flex-col space-y-1">
+    <menu className="w-[200px] flex flex-col space-y-1 sticky top-25">
       {MENU_ITEMS.map((item, i) => (
         <Link
           href={item.href}

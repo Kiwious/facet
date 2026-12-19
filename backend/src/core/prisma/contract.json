@@ -442,6 +442,13 @@
           },
           "Publisher": {
             "fields": {
+              "bannerUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -474,6 +481,9 @@
             "relations": {},
             "storage": {
               "fields": {
+                "bannerUrl": {
+                  "column": "bannerUrl"
+                },
                 "id": {
                   "column": "id"
                 },
@@ -963,6 +973,11 @@
             },
             "Publisher": {
               "columns": {
+                "bannerUrl": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/uuid@1",
                   "dataType": "pg/uuid",
@@ -1070,7 +1085,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "55201a0d4872811c4692995bee2a64a63a049ea070153f4f455fc2e302a99419"
+    "storageHash": "e660db30842a4d933f1bdc9050ce34da796f21979b3fc83ec212396ecae88193"
   },
   "execution": {
     "executionHash": "bbcf842a69fa27e72bddccecbdb92ecf0af188a8e7939bda80d454cebf50405c",

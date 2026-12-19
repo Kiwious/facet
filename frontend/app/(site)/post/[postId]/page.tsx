@@ -54,11 +54,9 @@ export default function Post() {
           <Link
             href={
               post.publisher
-                ? post.publisher?.link
+                ? `/publisher/${post.publisher.id}`
                 : `/user/${post.user?.username}`
             }
-            target="_blank"
-            rel="noopener noreferrer"
             className="font-medium underline decoration-transparent hover:decoration-current transition-colors duration-150"
           >
             {post.user?.username ?? post.publisher?.name}

@@ -4,12 +4,16 @@
   --background: #ffffff;
   --foreground: #171717;
   --hover: #28292b;
+  --muted: #8b8a8e;
+  --muted-foreground: #b4b3b8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-hover: var(--hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

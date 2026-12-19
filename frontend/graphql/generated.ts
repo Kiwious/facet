@@ -50,6 +50,20 @@ export type GetPostByIdQueryVariables = Exact<{
 
 export type GetPostByIdQuery = { getPostById: { id: string, content: string, imageUrl: string | null, title: string, createdAt: string, user: { id: string, username: string } | null, publisher: { id: string, name: string, imageUrl: string | null, link: string } | null, likes: Array<{ user: { id: string } }> } };
 
+export type GetPostsByPublisherQueryVariables = Exact<{
+  id: string;
+}>;
+
+
+export type GetPostsByPublisherQuery = { getPostsByPublisher: Array<{ id: string, title: string, content: string, imageUrl: string | null, createdAt: string }> };
+
+export type GetPublisherByIdQueryVariables = Exact<{
+  id: string;
+}>;
+
+
+export type GetPublisherByIdQuery = { getPublisherById: { id: string, imageUrl: string | null, bannerUrl: string | null, link: string, name: string } };
+
 
 export class TypedDocumentString<TResult, TVariables>
   extends String
@@ -182,6 +196,62 @@ export const useGetPostByIdQuery = <
       {
     queryKey: ['GetPostById', variables],
     queryFn: fetcher<GetPostByIdQuery, GetPostByIdQueryVariables>(GetPostByIdDocument, variables),
+    ...options
+  }
+    )};
+
+export const GetPostsByPublisherDocument = new TypedDocumentString(`
+    query GetPostsByPublisher($id: String!) {
+  getPostsByPublisher(id: $id) {
+    id
+    title
+    content
+    imageUrl
+    createdAt
+  }
+}
+    `);
+
+export const useGetPostsByPublisherQuery = <
+      TData = GetPostsByPublisherQuery,
+      TError = Error
+    >(
+      variables: GetPostsByPublisherQueryVariables,
+      options?: Omit<UseQueryOptions<GetPostsByPublisherQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<GetPostsByPublisherQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<GetPostsByPublisherQuery, TError, TData>(
+      {
+    queryKey: ['GetPostsByPublisher', variables],
+    queryFn: fetcher<GetPostsByPublisherQuery, GetPostsByPublisherQueryVariables>(GetPostsByPublisherDocument, variables),
+    ...options
+  }
+    )};
+
+export const GetPublisherByIdDocument = new TypedDocumentString(`
+    query GetPublisherById($id: String!) {
+  getPublisherById(id: $id) {
+    id
+    imageUrl
+    bannerUrl
+    link
+    name
+  }
+}
+    `);
+
+export const useGetPublisherByIdQuery = <
+      TData = GetPublisherByIdQuery,
+      TError = Error
+    >(
+      variables: GetPublisherByIdQueryVariables,
+      options?: Omit<UseQueryOptions<GetPublisherByIdQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<GetPublisherByIdQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<GetPublisherByIdQuery, TError, TData>(
+      {
+    queryKey: ['GetPublisherById', variables],
+    queryFn: fetcher<GetPublisherByIdQuery, GetPublisherByIdQueryVariables>(GetPublisherByIdDocument, variables),
     ...options
   }
     )};

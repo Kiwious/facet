@@ -1,0 +1,9 @@
+query GetPublisherById($id: String!) {
+  getPublisherById(id: $id) {
+    id
+    imageUrl
+    bannerUrl
+    link
+    name
+  }
+}

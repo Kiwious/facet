@@ -32,9 +32,10 @@ export class CronService {
   @Cron(CronExpression.EVERY_MINUTE)
   async postRssFeed() {
     const results = await Promise.allSettled(
-      Object.values(RSS_FEEDS).map(async ({ url, image }) => ({
+      Object.values(RSS_FEEDS).map(async ({ url, image, banner }) => ({
         feed: await this.getRssFeed(url),
         image,
+        banner: banner ?? null,
       })),
     );
 
@@ -43,7 +44,7 @@ export class CronService {
         this.logger.warn(`Skipping RSS feed: ${String(result.reason)}`);
         continue;
       }
-      const { feed, image } = result.value;
+      const { feed, image, banner } = result.value;
       const link = feed.link ?? '';
       const name = feed.title ?? 'Unknown';
 
@@ -56,11 +57,15 @@ export class CronService {
           name,
           link,
           imageUrl: image,
+          bannerUrl: banner,
         });
-      } else if (publisher.imageUrl !== image) {
+      } else if (
+        publisher.imageUrl !== image ||
+        publisher.bannerUrl !== banner
+      ) {
         await this.prismaService.orm.public.Publisher.where({
           id: publisher.id,
-        }).update({ imageUrl: image });
+        }).update({ imageUrl: image, bannerUrl: banner });
       }
 
       for (const item of feed.items) {

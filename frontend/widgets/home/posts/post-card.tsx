@@ -22,7 +22,7 @@ export default function PostCard({ post, wide }: Props) {
       {(post.imageUrl || !wide) && (
         <div
           className={cn(
-            "relative aspect-video shrink-0 overflow-hidden rounded-xl bg-hover hover:scale-105 transition-transform duration-150",
+            "relative aspect-video shrink-0 overflow-hidden rounded-xl bg-hover",
             wide && "w-1/3",
           )}
         >
@@ -31,7 +31,7 @@ export default function PostCard({ post, wide }: Props) {
               src={post.imageUrl}
               alt=""
               fill
-              className="object-cover"
+              className="object-cover hover:scale-105 transition-transform duration-300"
               unoptimized
             />
           )}
@@ -49,9 +49,11 @@ export default function PostCard({ post, wide }: Props) {
               unoptimized
             />
           )}
-          <span className="truncate font-medium">
-            {post.user?.username ?? post.publisher?.name}
-          </span>
+          {(post.user?.username || post.publisher?.name) && (
+            <span className="truncate font-medium">
+              {post.user?.username ?? post.publisher?.name}
+            </span>
+          )}
           <span className="shrink-0 opacity-60">{timeAgo(post.createdAt)}</span>
         </div>
         <div className="mt-1 line-clamp-2 font-medium">{post.title}</div>

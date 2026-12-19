@@ -14,6 +14,7 @@ import { CommentModule } from './modules/comment/comment.module.js';
 import { LikeModule } from './modules/like/like.module.js';
 import { ScheduleModule } from '@nestjs/schedule';
 import { CronModule } from './modules/cron/cron.module.js';
+import { PublisherModule } from './modules/publisher/publisher.module.js';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { CronModule } from './modules/cron/cron.module.js';
     CommentModule,
     LikeModule,
     CronModule,
+    PublisherModule,
   ],
   providers: [AppResolver],
 })

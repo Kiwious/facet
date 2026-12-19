@@ -32,10 +32,11 @@ model Post {
 }
 
 model Publisher {
-  id       Uuid    @id @default(sql`gen_random_uuid()`)
-  name     String
-  link     String
-  imageUrl String?
+  id        Uuid    @id @default(sql`gen_random_uuid()`)
+  name      String
+  link      String
+  imageUrl  String?
+  bannerUrl String?
 }
 
 model PostLike {

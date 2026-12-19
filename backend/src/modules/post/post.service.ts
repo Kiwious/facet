@@ -49,6 +49,14 @@ export class PostService {
     return posts;
   }
 
+  async getPostsByPublisher(publisherId: string) {
+    const posts = await this.prismaService.orm.public.Post.where({
+      publisherId,
+    }).all();
+
+    return posts;
+  }
+
   async getAllPosts() {
     const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
 

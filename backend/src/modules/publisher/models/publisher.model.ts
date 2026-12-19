@@ -13,4 +13,7 @@ export class PublisherModel {
 
   @Field(() => String, { nullable: true })
   imageUrl: string | null;
+
+  @Field(() => String, { nullable: true })
+  bannerUrl: string | null;
 }
