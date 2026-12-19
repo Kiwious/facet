@@ -1,8 +1,8 @@
 export const RSS_FEEDS = {
   LVZ: {
     url: 'https://www.lvz.de/arc/outboundfeeds/rss/category/lokales/leipzig/',
-    image:
-      'https://play-lh.googleusercontent.com/gwez-fuCfrxlRY7K_3jT5WMXfzp367UxKm8zehAsPkN-n9J6yB2oF3h-SnGYMUixfH52XVyUikT3cjlwWbV3XQ',
+    // served from frontend/public
+    image: '/publishers/lvz.png',
   },
   TASS: {
     url: 'https://tass.com/rss/v2.xml',

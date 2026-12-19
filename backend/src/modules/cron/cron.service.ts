@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import Parser from 'rss-parser';
 import { RSS_FEEDS } from '../../shared/constants/rss.constants.js';
@@ -25,18 +25,25 @@ export function getImageUrl(item: Parser.Item & FeedItem) {
 
 @Injectable()
 export class CronService {
+  private readonly logger = new Logger(CronService.name);
+
   constructor(private readonly prismaService: PrismaService) {}
 
   @Cron(CronExpression.EVERY_MINUTE)
   async postRssFeed() {
-    const feeds = await Promise.all(
+    const results = await Promise.allSettled(
       Object.values(RSS_FEEDS).map(async ({ url, image }) => ({
         feed: await this.getRssFeed(url),
         image,
       })),
     );
 
-    for (const { feed, image } of feeds) {
+    for (const result of results) {
+      if (result.status === 'rejected') {
+        this.logger.warn(`Skipping RSS feed: ${String(result.reason)}`);
+        continue;
+      }
+      const { feed, image } = result.value;
       const link = feed.link ?? '';
       const name = feed.title ?? 'Unknown';
 
@@ -81,7 +88,10 @@ export class CronService {
   }
 
   private async getRssFeed(url: string) {
-    const feed = await parser.parseURL(url);
-    return feed;
+    try {
+      return await parser.parseURL(url);
+    } catch (error) {
+      throw new Error(`${url}: ${String(error)}`, { cause: error });
+    }
   }
 }
