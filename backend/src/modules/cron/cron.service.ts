@@ -1,0 +1,87 @@
+import { Injectable } from '@nestjs/common';
+import { Cron, CronExpression } from '@nestjs/schedule';
+import Parser from 'rss-parser';
+import { RSS_FEEDS } from '../../shared/constants/rss.constants.js';
+import { PrismaService } from '../../core/prisma/prisma.service.js';
+
+type FeedItem = {
+  mediaContent?: { $?: { url?: string } };
+  'content:encoded'?: string;
+};
+
+const parser = new Parser<object, FeedItem>({
+  customFields: { item: [['media:content', 'mediaContent']] },
+});
+
+// Feeds put the image in an enclosure, in <media:content> or only in the HTML
+export function getImageUrl(item: Parser.Item & FeedItem) {
+  const html = `${item['content:encoded'] ?? ''}${item.content ?? ''}`;
+  return (
+    item.enclosure?.url ??
+    item.mediaContent?.$?.url ??
+    html.match(/<img[^>]+src="([^"]+)"/)?.[1]
+  );
+}
+
+@Injectable()
+export class CronService {
+  constructor(private readonly prismaService: PrismaService) {}
+
+  @Cron(CronExpression.EVERY_MINUTE)
+  async postRssFeed() {
+    const feeds = await Promise.all(
+      Object.values(RSS_FEEDS).map(async ({ url, image }) => ({
+        feed: await this.getRssFeed(url),
+        image,
+      })),
+    );
+
+    for (const { feed, image } of feeds) {
+      const link = feed.link ?? '';
+      const name = feed.title ?? 'Unknown';
+
+      let publisher = await this.prismaService.orm.public.Publisher.where({
+        link,
+      }).first();
+
+      if (!publisher) {
+        publisher = await this.prismaService.orm.public.Publisher.create({
+          name,
+          link,
+          imageUrl: image,
+        });
+      } else if (publisher.imageUrl !== image) {
+        await this.prismaService.orm.public.Publisher.where({
+          id: publisher.id,
+        }).update({ imageUrl: image });
+      }
+
+      for (const item of feed.items) {
+        const guid = item.guid ?? item.link;
+        if (!guid || !item.title) {
+          continue;
+        }
+
+        const post = await this.prismaService.orm.public.Post.where({
+          guid,
+        }).first();
+        if (post) {
+          continue;
+        }
+
+        await this.prismaService.orm.public.Post.create({
+          guid,
+          title: item.title,
+          content: item.contentSnippet ?? '',
+          publisherId: publisher.id,
+          imageUrl: getImageUrl(item),
+        });
+      }
+    }
+  }
+
+  private async getRssFeed(url: string) {
+    const feed = await parser.parseURL(url);
+    return feed;
+  }
+}

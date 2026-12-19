@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'d0c629d80ca072aa0b8033d60c848e60fefe359649e3f43936e36b50eccd5f5a'>;
+  StorageHashBase<'55201a0d4872811c4692995bee2a64a63a049ea070153f4f455fc2e302a99419'>;
 export type ExecutionHash =
   ExecutionHashBase<'bbcf842a69fa27e72bddccecbdb92ecf0af188a8e7939bda80d454cebf50405c'>;
 export type ProfileHash =
@@ -321,14 +321,18 @@ export namespace Models {
   export type public_Post = {
     content: FieldOutputTypes['public']['Post']['content'];
     createdAt: FieldOutputTypes['public']['Post']['createdAt'];
+    guid: FieldOutputTypes['public']['Post']['guid'];
     id: FieldOutputTypes['public']['Post']['id'];
+    imageUrl: FieldOutputTypes['public']['Post']['imageUrl'];
+    publisherId: FieldOutputTypes['public']['Post']['publisherId'];
     title: FieldOutputTypes['public']['Post']['title'];
     updatedAt: FieldOutputTypes['public']['Post']['updatedAt'];
     userId: FieldOutputTypes['public']['Post']['userId'];
     comments: public_Comment[];
     likes: public_PostLike[];
-    user: public_User;
-    readonly [RelationKeys]?: 'comments' | 'likes' | 'user';
+    publisher: public_Publisher | null;
+    user: public_User | null;
+    readonly [RelationKeys]?: 'comments' | 'likes' | 'publisher' | 'user';
   };
   export type public_PostLike = {
     createdAt: FieldOutputTypes['public']['PostLike']['createdAt'];
@@ -338,6 +342,13 @@ export namespace Models {
     post: public_Post;
     user: public_User;
     readonly [RelationKeys]?: 'post' | 'user';
+  };
+  export type public_Publisher = {
+    id: FieldOutputTypes['public']['Publisher']['id'];
+    imageUrl: FieldOutputTypes['public']['Publisher']['imageUrl'];
+    link: FieldOutputTypes['public']['Publisher']['link'];
+    name: FieldOutputTypes['public']['Publisher']['name'];
+    readonly [RelationKeys]?: never;
   };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
@@ -355,6 +366,7 @@ export declare const models: {
     Comment: Models.public_Comment;
     Post: Models.public_Post;
     PostLike: Models.public_PostLike;
+    Publisher: Models.public_Publisher;
     User: Models.public_User;
   };
 };
@@ -506,6 +518,12 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
+                readonly guid: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/uuid';
                   readonly codecId: 'pg/uuid@1';
@@ -514,6 +532,18 @@ type ContractBase = Omit<
                     readonly kind: 'function';
                     readonly expression: 'gen_random_uuid()';
                   };
+                  readonly many: false;
+                };
+                readonly imageUrl: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly publisherId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly title: {
@@ -532,13 +562,19 @@ type ContractBase = Omit<
                 readonly userId: {
                   readonly dataType: 'pg/uuid';
                   readonly codecId: 'pg/uuid@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [];
               indexes: readonly [
+                {
+                  readonly name: 'Post_publisherId_idx_a4aba5a9';
+                  readonly prefix: 'Post_publisherId_idx';
+                  readonly columns: readonly ['publisherId'];
+                  readonly unique: false;
+                },
                 {
                   readonly name: 'Post_userId_idx_a489d58a';
                   readonly prefix: 'Post_userId_idx';
@@ -547,6 +583,18 @@ type ContractBase = Omit<
                 },
               ];
               foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Post';
+                    readonly columns: readonly ['publisherId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Publisher';
+                    readonly columns: readonly ['id'];
+                  };
+                },
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
@@ -634,6 +682,42 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly Publisher: {
+              columns: {
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'gen_random_uuid()';
+                  };
+                  readonly many: false;
+                };
+                readonly imageUrl: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly link: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly User: {
               columns: {
                 readonly createdAt: {
@@ -702,6 +786,7 @@ type ContractBase = Omit<
     readonly Comment: { readonly namespace: 'public' & NamespaceId; readonly model: 'Comment' };
     readonly Post: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
     readonly PostLike: { readonly namespace: 'public' & NamespaceId; readonly model: 'PostLike' };
+    readonly Publisher: { readonly namespace: 'public' & NamespaceId; readonly model: 'Publisher' };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
@@ -818,8 +903,20 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly guid: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly imageUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly publisherId: {
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly title: {
@@ -835,7 +932,7 @@ type ContractBase = Omit<
                 };
               };
               readonly userId: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
             };
@@ -862,10 +959,22 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['postId'];
                 };
               };
+              readonly publisher: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Publisher';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['publisherId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
               readonly user: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly on: {
                   readonly localFields: readonly ['userId'];
                   readonly targetFields: readonly ['id'];
@@ -878,7 +987,10 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly content: { readonly column: 'content' };
                 readonly createdAt: { readonly column: 'createdAt' };
+                readonly guid: { readonly column: 'guid' };
                 readonly id: { readonly column: 'id' };
+                readonly imageUrl: { readonly column: 'imageUrl' };
+                readonly publisherId: { readonly column: 'publisherId' };
                 readonly title: { readonly column: 'title' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly userId: { readonly column: 'userId' };
@@ -940,6 +1052,37 @@ type ContractBase = Omit<
                 readonly postId: { readonly column: 'postId' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
+          readonly Publisher: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly imageUrl: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly link: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'Publisher';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly imageUrl: { readonly column: 'imageUrl' };
+                readonly link: { readonly column: 'link' };
+                readonly name: { readonly column: 'name' };
               };
             };
           };

@@ -49,10 +49,19 @@ type PostModel {
   content: String!
   createdAt: DateTime!
   id: String!
+  imageUrl: String
   likes: [PostLikeModel!]!
+  publisher: PublisherModel
   title: String!
   updatedAt: DateTime!
-  user: UserModel!
+  user: UserModel
+}
+
+type PublisherModel {
+  id: ID!
+  imageUrl: String
+  link: String!
+  name: String!
 }
 
 type Query {

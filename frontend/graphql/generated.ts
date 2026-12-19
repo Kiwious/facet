@@ -41,14 +41,14 @@ export type RemovePostLikeMutation = { removePostLike: boolean };
 export type GetAllPostsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetAllPostsQuery = { getAllPosts: Array<{ id: string, title: string, content: string }> };
+export type GetAllPostsQuery = { getAllPosts: Array<{ id: string, title: string, content: string, imageUrl: string | null, createdAt: string, publisher: { imageUrl: string | null } | null }> };
 
 export type GetPostByIdQueryVariables = Exact<{
   id: string;
 }>;
 
 
-export type GetPostByIdQuery = { getPostById: { id: string, content: string, title: string, user: { id: string, username: string }, likes: Array<{ user: { id: string } }> } };
+export type GetPostByIdQuery = { getPostById: { id: string, content: string, imageUrl: string | null, title: string, createdAt: string, user: { id: string, username: string } | null, publisher: { id: string, name: string, imageUrl: string | null, link: string } | null, likes: Array<{ user: { id: string } }> } };
 
 
 export class TypedDocumentString<TResult, TVariables>
@@ -114,6 +114,11 @@ export const GetAllPostsDocument = new TypedDocumentString(`
     id
     title
     content
+    imageUrl
+    publisher {
+      imageUrl
+    }
+    createdAt
   }
 }
     `);
@@ -142,13 +147,21 @@ export const GetPostByIdDocument = new TypedDocumentString(`
       id
       username
     }
+    publisher {
+      id
+      name
+      imageUrl
+      link
+    }
     content
+    imageUrl
     title
     likes {
       user {
         id
       }
     }
+    createdAt
   }
 }
     `);

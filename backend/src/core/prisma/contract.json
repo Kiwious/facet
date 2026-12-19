@@ -16,6 +16,10 @@
       "model": "PostLike",
       "namespace": "public"
     },
+    "Publisher": {
+      "model": "Publisher",
+      "namespace": "public"
+    },
     "User": {
       "model": "User",
       "namespace": "public"
@@ -195,8 +199,29 @@
                   }
                 }
               },
+              "guid": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "imageUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "publisherId": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/uuid@1",
                   "kind": "scalar"
@@ -220,7 +245,7 @@
                 }
               },
               "userId": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/uuid@1",
                   "kind": "scalar"
@@ -258,9 +283,25 @@
                   "namespace": "public"
                 }
               },
+              "publisher": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "publisherId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Publisher",
+                  "namespace": "public"
+                }
+              },
               "user": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
                     "userId"
@@ -283,8 +324,17 @@
                 "createdAt": {
                   "column": "createdAt"
                 },
+                "guid": {
+                  "column": "guid"
+                },
                 "id": {
                   "column": "id"
+                },
+                "imageUrl": {
+                  "column": "imageUrl"
+                },
+                "publisherId": {
+                  "column": "publisherId"
                 },
                 "title": {
                   "column": "title"
@@ -388,6 +438,57 @@
               },
               "namespaceId": "public",
               "table": "PostLike"
+            }
+          },
+          "Publisher": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "imageUrl": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "link": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "id"
+                },
+                "imageUrl": {
+                  "column": "imageUrl"
+                },
+                "link": {
+                  "column": "link"
+                },
+                "name": {
+                  "column": "name"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Publisher"
             }
           },
           "User": {
@@ -624,6 +725,13 @@
               "uniques": []
             },
             "Post": {
+              "checks": [
+                {
+                  "expression": "num_nonnulls(\"publisherId\", \"userId\") = 1",
+                  "name": "post_publisher_xor_user_4106c774",
+                  "prefix": "post_publisher_xor_user"
+                }
+              ],
               "columns": {
                 "content": {
                   "codecId": "pg/text@1",
@@ -642,6 +750,11 @@
                     "precision": 3
                   }
                 },
+                "guid": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/uuid@1",
                   "dataType": "pg/uuid",
@@ -650,6 +763,16 @@
                     "kind": "function"
                   },
                   "nullable": false
+                },
+                "imageUrl": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "publisherId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": true
                 },
                 "title": {
                   "codecId": "pg/text@1",
@@ -667,10 +790,30 @@
                 "userId": {
                   "codecId": "pg/uuid@1",
                   "dataType": "pg/uuid",
-                  "nullable": false
+                  "nullable": true
                 }
               },
               "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Post_publisherId_idx_a4aba5a9"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "publisherId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Post"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Publisher"
+                  }
+                },
                 {
                   "index": {
                     "name": "Post_userId_idx_a489d58a"
@@ -693,6 +836,14 @@
                 }
               ],
               "indexes": [
+                {
+                  "columns": [
+                    "publisherId"
+                  ],
+                  "name": "Post_publisherId_idx_a4aba5a9",
+                  "prefix": "Post_publisherId_idx",
+                  "unique": false
+                },
                 {
                   "columns": [
                     "userId"
@@ -810,6 +961,42 @@
               },
               "uniques": []
             },
+            "Publisher": {
+              "columns": {
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "default": {
+                    "expression": "gen_random_uuid()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "imageUrl": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "link": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "User": {
               "columns": {
                 "createdAt": {
@@ -883,7 +1070,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d0c629d80ca072aa0b8033d60c848e60fefe359649e3f43936e36b50eccd5f5a"
+    "storageHash": "55201a0d4872811c4692995bee2a64a63a049ea070153f4f455fc2e302a99419"
   },
   "execution": {
     "executionHash": "bbcf842a69fa27e72bddccecbdb92ecf0af188a8e7939bda80d454cebf50405c",

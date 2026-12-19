@@ -1,4 +1,5 @@
 import type { GetAllPostsQuery } from "@/graphql/generated";
+import Image from "next/image";
 import Link from "next/link";
 
 interface Props {
@@ -6,9 +7,26 @@ interface Props {
 }
 
 export default function PostItem({ post }: Props) {
+  const isNew =
+    new Date().getTime() - new Date(post.createdAt).getTime() < 30 * 5_000;
   return (
     <Link href={`/post/${post.id}`} className="flex items-center gap-2.5">
-      <div className="size-4 bg-black rounded-full"></div>
+      {post.publisher?.imageUrl ? (
+        <Image
+          src={post.publisher?.imageUrl}
+          alt="Publisher Logo"
+          width={16}
+          height={16}
+          className="shrink-0 rounded-full"
+          unoptimized
+        />
+      ) : (
+        <div
+          className="size-4 shrink-0 rounded-full"
+          style={{ backgroundColor: "#fff" }}
+        />
+      )}
+      {isNew && <div className="bg-blue-600 size-2 rounded-full" />}
       <div className="hover:opacity-60 transition-opacity duration-150">
         {post.title}
       </div>

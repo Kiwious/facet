@@ -24,6 +24,7 @@ export class PostService {
       id,
     })
       .include('user')
+      .include('publisher')
       .include('comments', (comment) => comment.include('user'))
       .include('likes', (like) => like.include('user'))
       .first();
@@ -40,6 +41,7 @@ export class PostService {
       userId,
     })
       .include('user')
+      .include('publisher')
       .include('comments', (comment) => comment.include('user'))
       .include('likes', (like) => like.include('user'))
       .all();
@@ -48,9 +50,19 @@ export class PostService {
   }
 
   async getAllPosts() {
-    const posts = await this.prismaService.orm.public.Post.include('user')
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+
+    const posts = await this.prismaService.orm.public.Post.where((post) =>
+      post.createdAt.gte(oneDayAgo),
+    )
+      .include('user')
+      .include('publisher')
       .include('comments', (comment) => comment.include('user'))
       .include('likes', (like) => like.include('user'))
+      .orderBy((_post, { fns }) =>
+        fns.raw`random()`.returns('pg/float8@1').asc(),
+      )
+      .limit(20)
       .all();
     return posts;
   }

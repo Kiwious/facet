@@ -9,17 +9,33 @@ model User {
 }
 
 model Post {
-  id        Uuid               @id @default(sql`gen_random_uuid()`)
-  title     String
-  content   String
-  userId    Uuid
-  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  comments  Comment[]
+  id          Uuid               @id @default(sql`gen_random_uuid()`)
 
-  likes     PostLike[]
+  title       String
+  content     String
+  comments    Comment[]
+  likes       PostLike[]
+  imageUrl    String?
 
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+  guid        String?
+  publisherId Uuid?
+  publisher   Publisher?         @relation(fields: [publisherId], references: [id], onDelete: Cascade)
+
+  userId      Uuid?
+  user        User?              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime           @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+
+  // exactly one author: a publisher or a user
+  @@check(expression: sql`num_nonnulls("publisherId", "userId") = 1`, name: "post_publisher_xor_user")
+}
+
+model Publisher {
+  id       Uuid    @id @default(sql`gen_random_uuid()`)
+  name     String
+  link     String
+  imageUrl String?
 }
 
 model PostLike {

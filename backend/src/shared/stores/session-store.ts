@@ -4,7 +4,7 @@ import {
   type SessionStore,
 } from '@nestjs/authentication';
 import { Injectable } from '@nestjs/common';
-import { RedisService } from '../core/redis/redis.service.js';
+import { RedisService } from '../../core/redis/redis.service.js';
 
 @Injectable()
 export class RedisSessionStore implements SessionStore {

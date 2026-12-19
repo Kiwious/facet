@@ -5,12 +5,20 @@ query GetPostById($id: String!) {
       id
       username
     }
+    publisher {
+      id
+      name
+      imageUrl
+      link
+    }
     content
+    imageUrl
     title
     likes {
       user {
         id
       }
     }
+    createdAt
   }
 }

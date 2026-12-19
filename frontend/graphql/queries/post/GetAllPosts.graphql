@@ -3,5 +3,10 @@ query GetAllPosts {
     id
     title
     content
+    imageUrl
+    publisher {
+      imageUrl
+    }
+    createdAt
   }
 }

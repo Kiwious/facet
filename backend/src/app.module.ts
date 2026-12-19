@@ -12,6 +12,8 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { PostModule } from './modules/post/post.module.js';
 import { CommentModule } from './modules/comment/comment.module.js';
 import { LikeModule } from './modules/like/like.module.js';
+import { ScheduleModule } from '@nestjs/schedule';
+import { CronModule } from './modules/cron/cron.module.js';
 
 @Module({
   imports: [
@@ -30,12 +32,14 @@ import { LikeModule } from './modules/like/like.module.js';
         res,
       }),
     }),
+    ScheduleModule.forRoot(),
     PrismaModule,
     RedisModule,
     AuthModule,
     PostModule,
     CommentModule,
     LikeModule,
+    CronModule,
   ],
   providers: [AppResolver],
 })
