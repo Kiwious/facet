@@ -24,6 +24,31 @@ function fetcher<TData, TVariables>(query: TypedDocumentString<unknown, unknown>
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type SignInInput = {
+  password: string;
+  username: string;
+};
+
+export type SignUpInput = {
+  email: string;
+  password: string;
+  username: string;
+};
+
+export type SignInMutationVariables = Exact<{
+  data: SignInInput;
+}>;
+
+
+export type SignInMutation = { signIn: boolean };
+
+export type SignUpMutationVariables = Exact<{
+  data: SignUpInput;
+}>;
+
+
+export type SignUpMutation = { signUp: boolean };
+
 export type CreatePostLikeMutationVariables = Exact<{
   postId: string;
 }>;
@@ -83,6 +108,44 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
+
+export const SignInDocument = new TypedDocumentString(`
+    mutation SignIn($data: SignInInput!) {
+  signIn(data: $data)
+}
+    `);
+
+export const useSignInMutation = <
+      TError = Error,
+      TContext = unknown
+    >(options?: UseMutationOptions<SignInMutation, TError, SignInMutationVariables, TContext>) => {
+    
+    return useMutation<SignInMutation, TError, SignInMutationVariables, TContext>(
+      {
+    mutationKey: ['SignIn'],
+    mutationFn: (variables?: SignInMutationVariables) => fetcher<SignInMutation, SignInMutationVariables>(SignInDocument, variables)(),
+    ...options
+  }
+    )};
+
+export const SignUpDocument = new TypedDocumentString(`
+    mutation SignUp($data: SignUpInput!) {
+  signUp(data: $data)
+}
+    `);
+
+export const useSignUpMutation = <
+      TError = Error,
+      TContext = unknown
+    >(options?: UseMutationOptions<SignUpMutation, TError, SignUpMutationVariables, TContext>) => {
+    
+    return useMutation<SignUpMutation, TError, SignUpMutationVariables, TContext>(
+      {
+    mutationKey: ['SignUp'],
+    mutationFn: (variables?: SignUpMutationVariables) => fetcher<SignUpMutation, SignUpMutationVariables>(SignUpDocument, variables)(),
+    ...options
+  }
+    )};
 
 export const CreatePostLikeDocument = new TypedDocumentString(`
     mutation CreatePostLike($postId: String!) {

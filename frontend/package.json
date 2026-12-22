@@ -10,14 +10,19 @@
     "codegen": "graphql-codegen"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.25",
     "@tanstack/react-query": "^5.108.7",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "graphql": "^17.1.0",
     "lucide-react": "^1.92.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwind-merge": "^3.7.3"
+    "react-hook-form": "^7.94.0",
+    "react-hot-toast": "^2.6.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@graphql-codegen/cli": "^8.0.0",
