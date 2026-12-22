@@ -1,11 +1,15 @@
 "use client";
 
+import Button from "@/components/ui/button";
+import Skeleton from "@/components/ui/skeleton";
+import useAuth from "@/hooks/useAuth";
 import { cn } from "@/lib/cn";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function Header() {
+  const { user, isAuthenticated, isPending: isPendingUser } = useAuth();
   const headerRef = useRef<HTMLElement>(null);
   const [hidden, setHidden] = useState(false);
 
@@ -56,7 +60,19 @@ export default function Header() {
           <span className="font-semibold text-xl">facet</span>
         </Link>
       </div>
-      <div className="size-9 bg-black rounded-full"></div>
+      {isPendingUser ? (
+        <AvatarSkeleton />
+      ) : isAuthenticated ? (
+        <div className="size-9 bg-black rounded-full"></div>
+      ) : (
+        <Link href="/login">
+          <Button className="w-24">Login</Button>
+        </Link>
+      )}
     </header>
   );
+}
+
+function AvatarSkeleton() {
+  return <Skeleton className="size-9 rounded-full" />;
 }

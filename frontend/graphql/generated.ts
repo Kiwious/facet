@@ -1,5 +1,5 @@
 import { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
-import { useMutation, useQuery, UseMutationOptions, UseQueryOptions } from '@tanstack/react-query';
+import { useQuery, useMutation, UseQueryOptions, UseMutationOptions } from '@tanstack/react-query';
 
 function fetcher<TData, TVariables>(query: TypedDocumentString<unknown, unknown>, variables?: TVariables) {
   return async (): Promise<TData> => {
@@ -34,6 +34,11 @@ export type SignUpInput = {
   password: string;
   username: string;
 };
+
+export type MeQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type MeQuery = { me: { username: string, id: string } };
 
 export type SignInMutationVariables = Exact<{
   data: SignInInput;
@@ -108,6 +113,31 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
+
+export const MeDocument = new TypedDocumentString(`
+    query Me {
+  me {
+    username
+    id
+  }
+}
+    `);
+
+export const useMeQuery = <
+      TData = MeQuery,
+      TError = Error
+    >(
+      variables?: MeQueryVariables,
+      options?: Omit<UseQueryOptions<MeQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<MeQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<MeQuery, TError, TData>(
+      {
+    queryKey: variables === undefined ? ['Me'] : ['Me', variables],
+    queryFn: fetcher<MeQuery, MeQueryVariables>(MeDocument, variables),
+    ...options
+  }
+    )};
 
 export const SignInDocument = new TypedDocumentString(`
     mutation SignIn($data: SignInInput!) {

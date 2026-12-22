@@ -3,6 +3,7 @@ import { AuthService } from './auth.service.js';
 import { SignUpInput } from './inputs/sign-up.input.js';
 import { SignInInput } from './inputs/sign-in.input.js';
 import { CurrentUser, Public } from '@nestjs/authentication';
+import { UserModel } from './models/user.model.js';
 
 @Resolver('Auth')
 export class AuthResolver {
@@ -25,8 +26,8 @@ export class AuthResolver {
     return this.authService.signOut().then(() => true);
   }
 
-  @Query(() => String, { name: 'me' })
-  async me(@CurrentUser('id') id: string) {
-    return id;
+  @Query(() => UserModel, { name: 'me' })
+  async me(@CurrentUser() user: UserModel) {
+    return user;
   }
 }

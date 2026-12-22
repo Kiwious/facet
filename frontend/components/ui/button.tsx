@@ -4,7 +4,7 @@ import { ComponentProps, PropsWithChildren } from "react";
 
 type Props = VariantProps<typeof buttonVariants> & ComponentProps<"button">;
 
-const buttonVariants = cva(
+export const buttonVariants = cva(
   "rounded-2xl py-3 px-4 w-full cursor-pointer disabled:cursor-not-allowed font-medium flex items-center justify-center gap-x-4",
   {
     variants: {

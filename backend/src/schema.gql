@@ -74,7 +74,7 @@ type Query {
   getPostsByUser(userId: String!): [PostModel!]!
   getPublisherById(id: String!): PublisherModel!
   health: String!
-  me: String!
+  me: UserModel!
 }
 
 input SignInInput {

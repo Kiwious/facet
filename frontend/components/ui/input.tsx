@@ -29,7 +29,7 @@ export default function Input({ name, label, placeholder, ...props }: Props) {
       />
       {invalid && (
         <div className="text-sm mt-1 text-red-400 animate-slide-down">
-          Ohne das gehts nicht
+          {error?.message}
         </div>
       )}
     </div>
