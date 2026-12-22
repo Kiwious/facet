@@ -39,15 +39,23 @@ export default function Header() {
           : "bg-[#28292B]",
       )}
     >
-      <Link href="/" className="flex items-center gap-1">
-        <Image
-          src="/logo/facet-white.svg"
-          alt="Facet Logo"
-          width={32}
-          height={32}
-        />
-        <span className="font-semibold text-xl">facet</span>
-      </Link>
+      <div className="w-full flex items-center">
+        <Link
+          href="/"
+          className={cn(
+            "relative flex items-center gap-1 transition-all duration-300",
+            hidden ? "left-1/2 -translate-x-1/2" : "left-0 translate-x-0",
+          )}
+        >
+          <Image
+            src="/logo/facet-white.svg"
+            alt="Facet Logo"
+            width={32}
+            height={32}
+          />
+          <span className="font-semibold text-xl">facet</span>
+        </Link>
+      </div>
       <div className="size-9 bg-black rounded-full"></div>
     </header>
   );
