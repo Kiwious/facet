@@ -86,6 +86,7 @@ export class CronService {
           title: item.title,
           content: item.contentSnippet ?? '',
           publisherId: publisher.id,
+          createdAt: item.isoDate ? new Date(item.isoDate) : undefined,
           imageUrl: getImageUrl(item),
         });
       }
