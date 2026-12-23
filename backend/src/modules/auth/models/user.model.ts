@@ -8,6 +8,9 @@ export class UserModel {
   @Field(() => String)
   username: string;
 
+  @Field(() => String)
+  email: string;
+
   @Field(() => Date)
   createdAt: Date;
 

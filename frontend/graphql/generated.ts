@@ -1,5 +1,5 @@
 import { DocumentTypeDecoration } from '@graphql-typed-document-node/core';
-import { useQuery, useMutation, UseQueryOptions, UseMutationOptions } from '@tanstack/react-query';
+import { useMutation, useQuery, UseMutationOptions, UseQueryOptions } from '@tanstack/react-query';
 
 function fetcher<TData, TVariables>(query: TypedDocumentString<unknown, unknown>, variables?: TVariables) {
   return async (): Promise<TData> => {
@@ -35,17 +35,17 @@ export type SignUpInput = {
   username: string;
 };
 
-export type MeQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type MeQuery = { me: { username: string, id: string } };
-
 export type SignInMutationVariables = Exact<{
   data: SignInInput;
 }>;
 
 
 export type SignInMutation = { signIn: boolean };
+
+export type SignOutMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type SignOutMutation = { signOut: boolean };
 
 export type SignUpMutationVariables = Exact<{
   data: SignUpInput;
@@ -67,6 +67,11 @@ export type RemovePostLikeMutationVariables = Exact<{
 
 
 export type RemovePostLikeMutation = { removePostLike: boolean };
+
+export type MeQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type MeQuery = { me: { username: string, email: string, id: string } };
 
 export type GetAllPostsQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -114,31 +119,6 @@ export class TypedDocumentString<TResult, TVariables>
   }
 }
 
-export const MeDocument = new TypedDocumentString(`
-    query Me {
-  me {
-    username
-    id
-  }
-}
-    `);
-
-export const useMeQuery = <
-      TData = MeQuery,
-      TError = Error
-    >(
-      variables?: MeQueryVariables,
-      options?: Omit<UseQueryOptions<MeQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<MeQuery, TError, TData>['queryKey'] }
-    ) => {
-    
-    return useQuery<MeQuery, TError, TData>(
-      {
-    queryKey: variables === undefined ? ['Me'] : ['Me', variables],
-    queryFn: fetcher<MeQuery, MeQueryVariables>(MeDocument, variables),
-    ...options
-  }
-    )};
-
 export const SignInDocument = new TypedDocumentString(`
     mutation SignIn($data: SignInInput!) {
   signIn(data: $data)
@@ -154,6 +134,25 @@ export const useSignInMutation = <
       {
     mutationKey: ['SignIn'],
     mutationFn: (variables?: SignInMutationVariables) => fetcher<SignInMutation, SignInMutationVariables>(SignInDocument, variables)(),
+    ...options
+  }
+    )};
+
+export const SignOutDocument = new TypedDocumentString(`
+    mutation SignOut {
+  signOut
+}
+    `);
+
+export const useSignOutMutation = <
+      TError = Error,
+      TContext = unknown
+    >(options?: UseMutationOptions<SignOutMutation, TError, SignOutMutationVariables, TContext>) => {
+    
+    return useMutation<SignOutMutation, TError, SignOutMutationVariables, TContext>(
+      {
+    mutationKey: ['SignOut'],
+    mutationFn: (variables?: SignOutMutationVariables) => fetcher<SignOutMutation, SignOutMutationVariables>(SignOutDocument, variables)(),
     ...options
   }
     )};
@@ -211,6 +210,32 @@ export const useRemovePostLikeMutation = <
       {
     mutationKey: ['RemovePostLike'],
     mutationFn: (variables?: RemovePostLikeMutationVariables) => fetcher<RemovePostLikeMutation, RemovePostLikeMutationVariables>(RemovePostLikeDocument, variables)(),
+    ...options
+  }
+    )};
+
+export const MeDocument = new TypedDocumentString(`
+    query Me {
+  me {
+    username
+    email
+    id
+  }
+}
+    `);
+
+export const useMeQuery = <
+      TData = MeQuery,
+      TError = Error
+    >(
+      variables?: MeQueryVariables,
+      options?: Omit<UseQueryOptions<MeQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<MeQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<MeQuery, TError, TData>(
+      {
+    queryKey: variables === undefined ? ['Me'] : ['Me', variables],
+    queryFn: fetcher<MeQuery, MeQueryVariables>(MeDocument, variables),
     ...options
   }
     )};

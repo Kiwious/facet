@@ -1,4 +1,4 @@
-import Header from "@/widgets/header";
+import Header from "@/widgets/header/header";
 import Menu from "@/widgets/menu";
 import { Suspense } from "react";
 

@@ -90,6 +90,7 @@ input SignUpInput {
 
 type UserModel {
   createdAt: DateTime!
+  email: String!
   id: ID!
   updatedAt: DateTime!
   username: String!

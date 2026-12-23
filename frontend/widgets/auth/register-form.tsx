@@ -59,7 +59,7 @@ export default function RegisterForm() {
           <Button type="submit" variant="primary" disabled={isPending}>
             Registrieren
           </Button>
-          <Divider className="my-4" />
+          <Divider />
 
           <Link
             href="/login"

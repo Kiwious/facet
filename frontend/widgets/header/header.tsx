@@ -7,11 +7,14 @@ import { cn } from "@/lib/cn";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import ProfileMenu from "./profile-menu";
 
 export default function Header() {
   const { user, isAuthenticated, isPending: isPendingUser } = useAuth();
   const headerRef = useRef<HTMLElement>(null);
+
   const [hidden, setHidden] = useState(false);
+  const [profileMenuShown, setProfileMenuShown] = useState(false);
 
   useEffect(() => {
     if (!headerRef?.current) return;
@@ -62,8 +65,15 @@ export default function Header() {
       </div>
       {isPendingUser ? (
         <AvatarSkeleton />
-      ) : isAuthenticated ? (
-        <div className="size-9 bg-black rounded-full"></div>
+      ) : isAuthenticated && user ? (
+        <div className="relative">
+          <div
+            role="button"
+            onClick={() => setProfileMenuShown(!profileMenuShown)}
+            className="size-9 bg-black rounded-full cursor-pointer"
+          />
+          {profileMenuShown && <ProfileMenu user={user} />}
+        </div>
       ) : (
         <Link href="/login">
           <Button className="w-24">Login</Button>

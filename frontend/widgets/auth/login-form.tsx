@@ -68,7 +68,7 @@ export default function LoginForm() {
             <QrCode />
             QR-Code
           </Button> */}
-          <Divider className="my-4" />
+          <Divider />
           <Link
             href="/register"
             className={buttonVariants({ variant: "secondary" })}
