@@ -4,8 +4,12 @@ import { timeAgo } from "@/lib/time-ago";
 import Image from "next/image";
 import Link from "next/link";
 
+type Post = GetAllPostsQuery["getAllPosts"][0];
+
 interface Props {
-  post: GetAllPostsQuery["getAllPosts"][0];
+  /** Author is optional: the publisher page does not load it */
+  post: Omit<Post, "user" | "publisher"> &
+    Partial<Pick<Post, "user" | "publisher">>;
   /** Full row with the image on the right, instead of a card with the image on top */
   wide?: boolean;
 }

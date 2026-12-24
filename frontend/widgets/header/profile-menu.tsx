@@ -7,6 +7,7 @@ import { MeQuery, useSignOutMutation } from "@/graphql/generated";
 import { useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 
 interface Props {
   user: MeQuery["me"];
@@ -15,12 +16,20 @@ interface Props {
 export default function ProfileMenu({ user }: Props) {
   const queryClient = useQueryClient();
   const router = useRouter();
+
+  function handleSignedOut() {
+    queryClient.resetQueries({ queryKey: ["Me"] });
+    router.push("/");
+  }
+
   const { mutate } = useSignOutMutation({
-    onSuccess: () => {
-      queryClient.resetQueries({ queryKey: ["Me"] });
-      router.push("/");
+    onSuccess: handleSignedOut,
+    onError: (error) => {
+      if (error.message === "Unauthorized") handleSignedOut();
+      else toast.error("Ausloggen fehlgeschlagen.");
     },
   });
+
   const MENU = [
     {
       label: "Ausloggen",

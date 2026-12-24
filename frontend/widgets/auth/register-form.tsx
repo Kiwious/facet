@@ -7,6 +7,7 @@ import Input from "@/components/ui/input";
 import { useSignUpMutation } from "@/graphql/generated";
 import { SignUpFormValues, signUpSchema } from "@/schemas/auth/sign-up.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
@@ -14,6 +15,7 @@ import toast from "react-hot-toast";
 
 export default function RegisterForm() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const form = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
     defaultValues: {
@@ -24,6 +26,7 @@ export default function RegisterForm() {
   });
   const { isPending, error, mutate } = useSignUpMutation({
     onSuccess: () => {
+      queryClient.resetQueries({ queryKey: ["Me"] });
       toast.success("Account erstellt.");
       router.push("/");
     },

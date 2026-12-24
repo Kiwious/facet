@@ -7,6 +7,7 @@ import Input from "@/components/ui/input";
 import { useSignInMutation } from "@/graphql/generated";
 import { SignInFormValues, signInSchema } from "@/schemas/auth/sign-in.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
@@ -14,6 +15,7 @@ import toast from "react-hot-toast";
 
 export default function LoginForm() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const form = useForm<SignInFormValues>({
     resolver: zodResolver(signInSchema),
     defaultValues: {
@@ -23,6 +25,7 @@ export default function LoginForm() {
   });
   const { isPending, error, mutate } = useSignInMutation({
     onSuccess: () => {
+      queryClient.resetQueries({ queryKey: ["Me"] });
       toast.success("Willkommen zurück!");
       router.push("/");
     },

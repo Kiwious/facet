@@ -3,7 +3,9 @@ import {
   useCreatePostLikeMutation,
   useRemovePostLikeMutation,
 } from "@/graphql/generated";
+import useAuth from "@/hooks/useAuth";
 import { Forward, Heart } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface Props {
   post: GetPostByIdQuery["getPostById"];
@@ -11,16 +13,20 @@ interface Props {
 }
 
 export default function PostActions({ post, refetch }: Props) {
-  const userHasLiked = !!post?.likes.find(
-    (like) => like.user.id === "1def1589-de44-45f4-a498-82b9fe3cb96a",
-  );
+  const { user, isAuthenticated } = useAuth();
+  const userHasLiked = !!post?.likes.find((like) => like.user.id === user?.id);
   const postId = post.id;
   const likeCount = post?.likes.length;
 
   const { mutate: createLikePost } = useCreatePostLikeMutation();
   const { mutate: removeLikePost } = useRemovePostLikeMutation();
 
+  const router = useRouter();
+
   function handleLikeClick() {
+    if (!isAuthenticated) {
+      return router.push("/login");
+    }
     const onSuccess = () => refetch();
     if (userHasLiked) {
       removeLikePost({ postId }, { onSuccess });

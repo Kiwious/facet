@@ -1,7 +1,7 @@
 import { useMeQuery } from "@/graphql/generated";
 
 export default function useAuth() {
-  const { data, isPending } = useMeQuery(
+  const { data, error, isPending } = useMeQuery(
     {},
     {
       retry: false,
@@ -9,7 +9,8 @@ export default function useAuth() {
     },
   );
 
-  const user = data?.me ?? null;
+  const user =
+    error?.message === "Unauthorized" ? null : (data?.me ?? null);
 
   return {
     user,
