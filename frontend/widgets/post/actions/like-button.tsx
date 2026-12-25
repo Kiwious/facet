@@ -1,10 +1,10 @@
 import {
-  GetPostByIdQuery,
   useCreatePostLikeMutation,
   useRemovePostLikeMutation,
+  type GetPostByIdQuery,
 } from "@/graphql/generated";
 import useAuth from "@/hooks/useAuth";
-import { Forward, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
   refetch: () => void;
 }
 
-export default function PostActions({ post, refetch }: Props) {
+export default function LikeButton({ post, refetch }: Props) {
   const { user, isAuthenticated } = useAuth();
   const userHasLiked = !!post?.likes.find((like) => like.user.id === user?.id);
   const postId = post.id;
@@ -36,21 +36,16 @@ export default function PostActions({ post, refetch }: Props) {
   }
 
   return (
-    <div className="flex items-center gap-x-4">
-      <div
-        role="button"
-        onClick={handleLikeClick}
-        className="mt-8 flex items-center cursor-pointer opacity-40 hover:opacity-70 transition-opacity duration-150"
-      >
-        <Heart
-          className="transition-colors duration-150"
-          fill={userHasLiked ? "white" : "transparent"}
-        />
-        <div className="ml-2">{likeCount}</div>
-      </div>
-      <div className="mt-8 flex items-center cursor-pointer opacity-40 hover:opacity-70 transition-opacity duration-150">
-        <Forward className="transition-colors duration-150" />
-      </div>
+    <div
+      role="button"
+      onClick={handleLikeClick}
+      className="mt-8 flex cursor-pointer items-center opacity-40 transition-opacity duration-150 hover:opacity-70"
+    >
+      <Heart
+        className="transition-colors duration-150"
+        fill={userHasLiked ? "white" : "transparent"}
+      />
+      <div className="ml-2">{likeCount}</div>
     </div>
   );
 }

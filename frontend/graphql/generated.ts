@@ -73,6 +73,14 @@ export type MeQueryVariables = Exact<{ [key: string]: never; }>;
 
 export type MeQuery = { me: { username: string, email: string, id: string } };
 
+export type GetAllCommentsByPostQueryVariables = Exact<{
+  postId: string;
+  limit?: number | null | undefined;
+}>;
+
+
+export type GetAllCommentsByPostQuery = { getAllCommentsByPost: Array<{ id: string, content: string, createdAt: string, user: { username: string } }> };
+
 export type GetAllPostsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
@@ -83,7 +91,7 @@ export type GetPostByIdQueryVariables = Exact<{
 }>;
 
 
-export type GetPostByIdQuery = { getPostById: { id: string, content: string, imageUrl: string | null, title: string, createdAt: string, user: { id: string, username: string } | null, publisher: { id: string, name: string, imageUrl: string | null, link: string } | null, likes: Array<{ user: { id: string } }> } };
+export type GetPostByIdQuery = { getPostById: { id: string, content: string, imageUrl: string | null, title: string, commentCount: number, createdAt: string, user: { id: string, username: string } | null, publisher: { id: string, name: string, imageUrl: string | null, link: string } | null, likes: Array<{ user: { id: string } }> } };
 
 export type GetPostsByPublisherQueryVariables = Exact<{
   id: string;
@@ -240,6 +248,35 @@ export const useMeQuery = <
   }
     )};
 
+export const GetAllCommentsByPostDocument = new TypedDocumentString(`
+    query GetAllCommentsByPost($postId: String!, $limit: Int) {
+  getAllCommentsByPost(postId: $postId, limit: $limit) {
+    id
+    content
+    user {
+      username
+    }
+    createdAt
+  }
+}
+    `);
+
+export const useGetAllCommentsByPostQuery = <
+      TData = GetAllCommentsByPostQuery,
+      TError = Error
+    >(
+      variables: GetAllCommentsByPostQueryVariables,
+      options?: Omit<UseQueryOptions<GetAllCommentsByPostQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<GetAllCommentsByPostQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<GetAllCommentsByPostQuery, TError, TData>(
+      {
+    queryKey: ['GetAllCommentsByPost', variables],
+    queryFn: fetcher<GetAllCommentsByPostQuery, GetAllCommentsByPostQueryVariables>(GetAllCommentsByPostDocument, variables),
+    ...options
+  }
+    )};
+
 export const GetAllPostsDocument = new TypedDocumentString(`
     query GetAllPosts {
   getAllPosts {
@@ -297,6 +334,7 @@ export const GetPostByIdDocument = new TypedDocumentString(`
         id
       }
     }
+    commentCount
     createdAt
   }
 }

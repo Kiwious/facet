@@ -19,6 +19,7 @@ query GetPostById($id: String!) {
         id
       }
     }
+    commentCount
     createdAt
   }
 }

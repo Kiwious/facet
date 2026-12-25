@@ -39,7 +39,7 @@ export default function ProfileMenu({ user }: Props) {
   ];
 
   return (
-    <Card className="absolute w-100 right-10 p-2 rounded-xl">
+    <Card className="absolute right-10 w-100 rounded-xl p-2">
       <Button variant="ghost" className="flex flex-col items-start text-left">
         <div>{user.username}</div>
         <div>{user.email}</div>

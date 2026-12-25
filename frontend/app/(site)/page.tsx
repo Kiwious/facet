@@ -1,4 +1,4 @@
-import PostList from "@/widgets/home/posts/post-list";
+import PostList from "@/widgets/post/post-list";
 
 export default function Home() {
   return <PostList />;

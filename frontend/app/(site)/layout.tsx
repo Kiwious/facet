@@ -4,15 +4,15 @@ import { Suspense } from "react";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="min-h-dvh flex flex-col bg-[#28292B]">
+    <div className="flex min-h-dvh flex-col bg-[#28292B]">
       <Header />
-      <div className="flex w-full flex-1 bg-[#19181A] rounded-t-3xl p-8">
-        <div className="hidden sm:block relative">
+      <div className="flex w-full flex-1 rounded-t-3xl bg-[#19181A] p-8">
+        <div className="relative hidden sm:block">
           <Suspense fallback={<div className="w-[200px]" />}>
             <Menu />
           </Suspense>
         </div>
-        <main className="sm:mx-auto min-w-0 sm:max-w-6xl w-full flex-1">
+        <main className="w-full min-w-0 flex-1 sm:mx-auto sm:max-w-6xl">
           {children}
         </main>
       </div>

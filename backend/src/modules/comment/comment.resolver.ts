@@ -1,4 +1,4 @@
-import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { Args, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { CommentService } from './comment.service.js';
 import { CurrentUser, Public } from '@nestjs/authentication';
 import { UserModel } from '../auth/models/user.model.js';
@@ -19,8 +19,11 @@ export class CommentResolver {
 
   @Public()
   @Query(() => [CommentModel], { name: 'getAllCommentsByPost' })
-  async getAllCommentsByPost(@Args('postId') postId: string) {
-    return this.commentService.getAllCommentsByPost(postId);
+  async getAllCommentsByPost(
+    @Args('postId') postId: string,
+    @Args('limit', { type: () => Int, nullable: true }) limit?: number,
+  ) {
+    return this.commentService.getAllCommentsByPost(postId, limit);
   }
 
   @Public()

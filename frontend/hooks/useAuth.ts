@@ -9,8 +9,7 @@ export default function useAuth() {
     },
   );
 
-  const user =
-    error?.message === "Unauthorized" ? null : (data?.me ?? null);
+  const user = error?.message === "Unauthorized" ? null : (data?.me ?? null);
 
   return {
     user,

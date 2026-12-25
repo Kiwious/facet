@@ -5,15 +5,18 @@ import { ComponentProps, PropsWithChildren } from "react";
 type Props = VariantProps<typeof buttonVariants> & ComponentProps<"button">;
 
 export const buttonVariants = cva(
-  "rounded-2xl py-3 px-4 w-full cursor-pointer disabled:cursor-not-allowed font-medium flex items-center justify-center gap-x-4",
+  "flex w-full cursor-pointer items-center justify-center gap-x-4 rounded-2xl px-4 py-3 font-medium disabled:cursor-not-allowed",
   {
     variants: {
       variant: {
         primary:
-          "bg-[#EFF1F3] text-black not-disabled:hover:opacity-95 transition-opacity duration-150 disabled:opacity-40 border-2 border-transparent",
+          "border-2 border-transparent bg-[#EFF1F3] text-black transition-opacity duration-150 not-disabled:hover:opacity-95 disabled:opacity-40",
         secondary:
-          "bg-[#212023] text-white border-2 border-[#3f3e43] not-disabled:hover:bg-[#2d2c30] not-disabled:hover:border-[#55545a] transition-colors duration-150 disabled:opacity-40",
+          "border-2 border-[#3f3e43] bg-[#212023] text-white transition-colors duration-150 not-disabled:hover:border-[#55545a] not-disabled:hover:bg-[#2d2c30] disabled:opacity-40",
         ghost: "not-disabled:hover:bg-[#2d2c30]",
+      },
+      size: {
+        base: "",
       },
     },
     defaultVariants: {

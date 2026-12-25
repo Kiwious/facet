@@ -17,8 +17,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Toaster
           position="bottom-right"
           toastOptions={{
-            className: "!rounded-2xl !bg-[#212023] !text-foreground !px-4 !py-3",
-            success: { iconTheme: { primary: "#ededed", secondary: "#212023" } },
+            className:
+              "!rounded-2xl !bg-[#212023] !text-foreground !px-4 !py-3",
+            success: {
+              iconTheme: { primary: "#ededed", secondary: "#212023" },
+            },
             error: { iconTheme: { primary: "#f87171", secondary: "#212023" } },
           }}
         />

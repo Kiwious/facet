@@ -45,6 +45,7 @@ type PostLikeModel {
 }
 
 type PostModel {
+  commentCount: Int!
   comments: [CommentModel!]!
   content: String!
   createdAt: DateTime!
@@ -66,7 +67,7 @@ type PublisherModel {
 }
 
 type Query {
-  getAllCommentsByPost(postId: String!): [CommentModel!]!
+  getAllCommentsByPost(limit: Int, postId: String!): [CommentModel!]!
   getAllPosts: [PostModel!]!
   getComment(id: String!): CommentModel!
   getPostById(id: String!): PostModel!

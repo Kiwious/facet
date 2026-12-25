@@ -18,7 +18,7 @@ export default function PostCategories({
           key={`${c}-${i}`}
           onClick={() => setCategory(c)}
           className={cn(
-            "px-3 py-1 hover:bg-hover cursor-pointer rounded-md text-sm",
+            "cursor-pointer rounded-md px-3 py-1 text-sm hover:bg-hover",
             category === c && "bg-hover",
           )}
         >

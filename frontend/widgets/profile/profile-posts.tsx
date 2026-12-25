@@ -2,7 +2,7 @@ import {
   GetPublisherByIdQuery,
   useGetPostsByPublisherQuery,
 } from "@/graphql/generated";
-import PostCard from "../home/posts/post-card";
+import PostCard from "../post/post-card";
 
 interface Props {
   profile: GetPublisherByIdQuery["getPublisherById"];

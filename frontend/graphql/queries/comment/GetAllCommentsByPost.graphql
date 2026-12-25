@@ -1,0 +1,10 @@
+query GetAllCommentsByPost($postId: String!, $limit: Int) {
+  getAllCommentsByPost(postId: $postId, limit: $limit) {
+    id
+    content
+    user {
+      username
+    }
+    createdAt
+  }
+}

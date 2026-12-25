@@ -79,7 +79,7 @@ export default function PostList() {
         <button
           type="button"
           onClick={handleChevronClick}
-          className="ml-6 mt-2 flex items-center cursor-pointer font-medium"
+          className="mt-2 ml-6 flex cursor-pointer items-center font-medium"
         >
           More posts
           <ChevronDown className="size-5" />

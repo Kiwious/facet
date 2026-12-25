@@ -9,7 +9,7 @@ export default function Skeleton({ className = "" }: Props) {
     <div
       aria-hidden
       className={cn(
-        "size-full shrink-0 rounded-2xl bg-white/10 animate-pulse",
+        "size-full shrink-0 animate-pulse rounded-2xl bg-white/10",
         className,
       )}
     />

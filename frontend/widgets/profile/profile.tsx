@@ -24,7 +24,7 @@ export default function Profile({ profile }: Props) {
             />
           )}
         </div>
-        <div className="flex mt-4">
+        <div className="mt-4 flex">
           {profile.imageUrl ? (
             <div className="absolute bottom-0 left-0 rounded-t-4xl bg-[#19191B] p-3">
               <Image
@@ -41,19 +41,19 @@ export default function Profile({ profile }: Props) {
           )}
         </div>
       </div>
-      <div className=" mt-4 flex justify-between items-center">
+      <div className="mt-4 flex items-center justify-between">
         <div className="min-w-0">
           <Link
             target="_blank"
             rel="noopener noreferrer"
             href={profile.link}
-            className="font-semibold text-xl flex items-center"
+            className="flex items-center text-xl font-semibold"
           >
             {profile.name}
-            <CheckCircle2 className="size-4 ml-2" />
+            <CheckCircle2 className="ml-2 size-4" />
           </Link>
           <div className="text-muted">333 Tsd. Abonnenten</div>
-          <div className="max-w-[90%] flex hover:text-muted-foreground cursor-pointer">
+          <div className="flex max-w-[90%] cursor-pointer hover:text-muted-foreground">
             <p className="truncate">
               ntv ist ein deutscher Nachrichtensender mit Sitz in Köln. Er
               berichtet rund um die Uhr über Politik, Wirtschaft, Börse, Sport
@@ -62,12 +62,12 @@ export default function Profile({ profile }: Props) {
             <ChevronRight />
           </div>
         </div>
-        <div className="bg-white py-4 px-6 rounded-lg text-black font-semibold mr-4">
+        <div className="mr-4 rounded-lg bg-white px-6 py-4 font-semibold text-black">
           Folgen
         </div>
         <EllipsisVertical />
       </div>
-      <div className="sm:max-w-[75%] flex flex-col space-y-8 mt-12">
+      <div className="mt-12 flex flex-col space-y-8 sm:max-w-[75%]">
         <ProfilePosts profile={profile} />
       </div>
     </div>

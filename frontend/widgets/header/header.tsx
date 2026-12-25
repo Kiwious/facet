@@ -40,13 +40,13 @@ export default function Header() {
     <header
       ref={headerRef}
       className={cn(
-        "flex items-center justify-between py-4 px-4 sticky top-0 z-20 transition-colors duration-300",
+        "sticky top-0 z-20 flex items-center justify-between px-4 py-4 transition-colors duration-300",
         hidden
-          ? "bg-[#19181A]/80 backdrop-blur-md shadow-[0_1px_0_rgb(255_255_255/0.08)]"
+          ? "bg-[#19181A]/80 shadow-[0_1px_0_rgb(255_255_255/0.08)] backdrop-blur-md"
           : "bg-[#28292B]",
       )}
     >
-      <div className="w-full flex items-center">
+      <div className="flex w-full items-center">
         <Link
           href="/"
           className={cn(
@@ -60,7 +60,7 @@ export default function Header() {
             width={32}
             height={32}
           />
-          <span className="font-semibold text-xl">facet</span>
+          <span className="text-xl font-semibold">facet</span>
         </Link>
       </div>
       {isPendingUser ? (
@@ -70,7 +70,7 @@ export default function Header() {
           <div
             role="button"
             onClick={() => setProfileMenuShown(!profileMenuShown)}
-            className="size-9 bg-black rounded-full cursor-pointer"
+            className="size-9 cursor-pointer rounded-full bg-black"
           />
           {profileMenuShown && <ProfileMenu user={user} />}
         </div>

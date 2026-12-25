@@ -26,8 +26,8 @@ export default function PostItem({ post }: Props) {
           style={{ backgroundColor: "#fff" }}
         />
       )}
-      {isNew && <div className="bg-blue-600 size-2 rounded-full" />}
-      <div className="hover:opacity-60 transition-opacity duration-150">
+      {isNew && <div className="size-2 rounded-full bg-blue-600" />}
+      <div className="transition-opacity duration-150 hover:opacity-60">
         {post.title}
       </div>
     </Link>

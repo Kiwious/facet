@@ -3,15 +3,15 @@ import Link from "next/link";
 
 export default function Logo() {
   return (
-    <Link href="/" className="flex items-center justify-center gap-1 mb-8">
+    <Link href="/" className="mb-8 flex items-center justify-center gap-1">
       <Image
         src="/logo/facet-white.svg"
         alt="Facet Logo"
         width={32}
         height={32}
       />
-      <span className="font-semibold text-xl">facet</span>
-      <span className="flex size-6 items-center justify-center bg-white text-black rounded-lg text-lg font-bold ml-1">
+      <span className="text-xl font-semibold">facet</span>
+      <span className="ml-1 flex size-6 items-center justify-center rounded-lg bg-white text-lg font-bold text-black">
         ID
       </span>
     </Link>

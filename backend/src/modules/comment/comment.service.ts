@@ -8,11 +8,23 @@ export class CommentService {
   constructor(private readonly prismaService: PrismaService) {}
 
   async createComment(user: UserModel, input: CreateCommentInput) {
-    const { content, postId, parentId } = input;
+    const { content, parentId } = input;
+    let { postId } = input;
+
+    // A reply belongs to its parent's post, whatever postId the client sent.
+    if (parentId) {
+      const parent = await this.prismaService.orm.public.Comment.whereUnique({
+        id: parentId,
+      }).first();
+      if (!parent?.postId) {
+        throw new NotFoundException('Parent comment not found');
+      }
+      postId = parent.postId;
+    }
 
     await this.prismaService.orm.public.Comment.create({
       content,
-      postId: parentId ? null : postId,
+      postId,
       parentId,
       userId: user.id,
     });
@@ -20,15 +32,12 @@ export class CommentService {
     return true;
   }
 
-  async getAllCommentsByPost(postId: string) {
-    const comments = await this.prismaService.orm.public.Comment.where({
-      postId,
-    })
+  async getAllCommentsByPost(postId: string, limit?: number) {
+    const query = this.prismaService.orm.public.Comment.where({ postId, parentId: null })
       .include('user')
-      .include('replies', (r) => r.include('user'))
-      .all();
+      .include('replies', (r) => r.include('user'));
 
-    return comments;
+    return limit === undefined ? query.all() : query.limit(limit).all();
   }
 
   async getComment(id: string) {

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="sm:mx-auto min-w-0 sm:max-w-6xl w-full flex-1">
+    <main className="w-full min-w-0 flex-1 sm:mx-auto sm:max-w-6xl">
       <div className="flex min-h-screen items-center justify-center">
         <Card className="w-[350px] max-sm:bg-transparent">
           <Logo />

@@ -1,12 +1,35 @@
 import { cn } from "@/lib/cn";
+import { cva, VariantProps } from "class-variance-authority";
 import { ComponentProps } from "react";
 import { useController, useFormContext } from "react-hook-form";
 
-interface Props extends ComponentProps<"input"> {
+type Props = {
   label?: string;
-}
+} & Omit<ComponentProps<"input">, "size"> &
+  VariantProps<typeof inputVariants>;
 
-export default function Input({ name, label, placeholder, ...props }: Props) {
+const inputVariants = cva(
+  "w-full rounded-2xl border-2 p-3 transition-colors duration-150 outline-none",
+  {
+    variants: {
+      size: {
+        base: "placeholder:text-lg",
+        sm: "h-10 placeholder:text-base",
+      },
+    },
+    defaultVariants: {
+      size: "base",
+    },
+  },
+);
+
+export default function Input({
+  name,
+  label,
+  placeholder,
+  size,
+  ...props
+}: Props) {
   const { control } = useFormContext();
   const {
     field,
@@ -15,12 +38,12 @@ export default function Input({ name, label, placeholder, ...props }: Props) {
 
   return (
     <div className="">
-      {label && <div className="text-sm mb-1">{label}</div>}
+      {label && <div className="mb-1 text-sm">{label}</div>}
       <input
         {...props}
         {...field}
         className={cn(
-          "rounded-2xl border-2 p-3 outline-none transition-colors duration-150 placeholder:text-lg w-full",
+          inputVariants({ size }),
           invalid
             ? "border-red-400 focus:border-red-300"
             : "border-white/30 focus:border-white",
@@ -28,7 +51,7 @@ export default function Input({ name, label, placeholder, ...props }: Props) {
         placeholder={placeholder}
       />
       {invalid && (
-        <div className="text-sm mt-1 text-red-400 animate-slide-down">
+        <div className="mt-1 animate-slide-down text-sm text-red-400">
           {error?.message}
         </div>
       )}

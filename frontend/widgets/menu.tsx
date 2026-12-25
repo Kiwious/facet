@@ -27,13 +27,13 @@ export default function Menu() {
   ] as const;
 
   return (
-    <menu className="w-[200px] flex flex-col space-y-1 sticky top-25">
+    <menu className="sticky top-25 flex w-[200px] flex-col space-y-1">
       {MENU_ITEMS.map((item, i) => (
         <Link
           href={item.href}
           key={`${item.href}-${i}`}
           className={cn(
-            "flex items-center gap-2 hover:bg-hover transition-colors duration-150 p-2.5 rounded-xl w-full text-sm",
+            "flex w-full items-center gap-2 rounded-xl p-2.5 text-sm transition-colors duration-150 hover:bg-hover",
             pathname === item.href ? "bg-hover" : "",
           )}
         >

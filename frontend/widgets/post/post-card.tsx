@@ -35,7 +35,7 @@ export default function PostCard({ post, wide }: Props) {
               src={post.imageUrl}
               alt=""
               fill
-              className="object-cover hover:scale-105 transition-transform duration-300"
+              className="object-cover transition-transform duration-300 hover:scale-105"
               unoptimized
             />
           )}

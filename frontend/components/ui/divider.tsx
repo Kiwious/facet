@@ -6,7 +6,7 @@ export default function Divider({ className }: ComponentProps<"div">) {
     <div
       aria-hidden
       className={cn(
-        "bg-white opacity-10 h-0.5 my-4 rounded-full mx-4",
+        "mx-4 my-4 h-0.5 rounded-full bg-white opacity-10",
         className,
       )}
     />
